@@ -5,7 +5,7 @@
   import { repository } from '#site/package.json'
   import { Icon, PrevNext } from 'svelte-widgets'
   import { PullRequest, Sunglasses } from 'svelte-widgets/icons'
-  import { is_editable_event_target, is_modifier_chord } from 'svelte-widgets/utils'
+  import { is_editable_event_target, is_modifier_chord } from 'svelte-widgets/shortcuts'
 
   let { data } = $props()
 
@@ -83,7 +83,7 @@
   :global(main > *) {
     flex: 1;
   }
-  @media (max-width: 750px) {
+  @media (max-width: 900px) {
     main {
       flex-direction: column-reverse;
       gap: 1em;

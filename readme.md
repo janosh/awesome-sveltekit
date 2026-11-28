@@ -66,16 +66,6 @@ Awesome examples of SvelteKit in the wild. Visit **[awesome-sveltekit.janosh.dev
 
    uses: [TypeScript], [Tailwind], [cssnano], [Cypress], [PostCSS], [svelte-highlight], [svelte-markdown]
 
-1. **[WebVM](https://webvm.io)**&nbsp;
-   [[code](https://github.com/leaningtech/webvm)]&ensp;
-   <a href="https://github.com/leaningtech/webvm">
-   <img src="https://img.shields.io/github/stars/leaningtech/webvm?logo=github" alt="GitHub stars" valign="middle">
-   </a>
-
-   A full Linux virtual machine that runs entirely in the browser, with an x86 JIT compiled to WebAssembly, a terminal, a persistent disk and Tailscale networking.<br>
-
-   uses: [CheerpX], [WASM], [xterm.js], [Tailwind]
-
 1. **[Harper](https://writewithharper.com)**&nbsp;
    [[code](https://github.com/Automattic/harper/tree/master/packages/web)]&ensp;
    <a href="https://github.com/Automattic/harper">
@@ -85,6 +75,16 @@ Awesome examples of SvelteKit in the wild. Visit **[awesome-sveltekit.janosh.dev
    Offline, privacy-first grammar checker for the web, editors and browsers. Its Rust core compiles to WebAssembly, so the site&#39;s live editor checks text without sending it anywhere.<br>
 
    uses: [Rust], [WASM], [TypeScript], [Tailwind], [Drizzle], [Chart.js]
+
+1. **[WebVM](https://webvm.io)**&nbsp;
+   [[code](https://github.com/leaningtech/webvm)]&ensp;
+   <a href="https://github.com/leaningtech/webvm">
+   <img src="https://img.shields.io/github/stars/leaningtech/webvm?logo=github" alt="GitHub stars" valign="middle">
+   </a>
+
+   A full Linux virtual machine that runs entirely in the browser, with an x86 JIT compiled to WebAssembly, a terminal, a persistent disk and Tailscale networking.<br>
+
+   uses: [CheerpX], [WASM], [xterm.js], [Tailwind]
 
 1. **[VERT](https://vert.sh)**&nbsp;
    [[code](https://github.com/VERT-sh/VERT)]&ensp;
@@ -165,6 +165,36 @@ Awesome examples of SvelteKit in the wild. Visit **[awesome-sveltekit.janosh.dev
    Visual config generator for the Ghostty terminal. Pick fonts, colors, keybindings and every other option in a form with live previews, then export the file.<br>
 
    uses: [TypeScript], [Cloudflare], [Vitest]
+
+1. **[wanderer](https://wanderer.to)**&nbsp;
+   [[code](https://github.com/open-wanderer/wanderer/tree/dev/web)]&ensp;
+   <a href="https://github.com/open-wanderer/wanderer">
+   <img src="https://img.shields.io/github/stars/open-wanderer/wanderer?logo=github" alt="GitHub stars" valign="middle">
+   </a>
+
+   Self-hosted trail database to plan, record and share hikes and bike rides on interactive maps.<br>
+
+   uses: [SvelteKit], [Go], [PocketBase], [Meilisearch], [MapLibre], [Tailwind], [Three.js], [Chart.js], [Docker], [Playwright], [Vitest]
+
+1. **[AdventureLog](https://adventurelog.app)**&nbsp;
+   [[code](https://github.com/seanmorley15/adventurelog/tree/main/frontend)]&ensp;
+   <a href="https://github.com/seanmorley15/adventurelog">
+   <img src="https://img.shields.io/github/stars/seanmorley15/adventurelog?logo=github" alt="GitHub stars" valign="middle">
+   </a>
+
+   Self-hostable travel tracker and trip planner for logging visited places on a world map and planning itineraries.<br>
+
+   uses: [SvelteKit], [Python], [Django], [DaisyUI], [Tailwind], [MapLibre], [GSAP], [Docker], [Playwright], [Vitest]
+
+1. **[freehire](https://freehire.me)**&nbsp;
+   [[code](https://github.com/strelov1/freehire/tree/main/web)]&ensp;
+   <a href="https://github.com/strelov1/freehire">
+   <img src="https://img.shields.io/github/stars/strelov1/freehire?logo=github" alt="GitHub stars" valign="middle">
+   </a>
+
+   Open-source search engine for job seekers that aggregates postings from company career pages and applicant tracking systems.<br>
+
+   uses: [SvelteKit], [Go], [TypeScript], [Tailwind], [PostgreSQL], [Meilisearch], [mdsvex], [Playwright], [Vitest], [PNPM], [Docker]
 
 1. **[crates.io](https://crates.io)**&nbsp;
    [[code](https://github.com/rust-lang/crates.io/tree/main/svelte)]&ensp;
@@ -256,16 +286,6 @@ Awesome examples of SvelteKit in the wild. Visit **[awesome-sveltekit.janosh.dev
 
    uses: [Vercel], [Tailwind], [TypeScript], [svelte-toasts], [PostCSS], [cssnano]
 
-1. **[Layer Cake](https://layercake.graphics)**&nbsp;
-   [[code](https://github.com/mhkeller/layercake)]&ensp;
-   <a href="https://github.com/mhkeller/layercake">
-   <img src="https://img.shields.io/github/stars/mhkeller/layercake?logo=github" alt="GitHub stars" valign="middle">
-   </a>
-
-   Graphics framework for Svelte with colorful demo page. Can generate responsive graphics server-side that work without JavaScript.<br>
-
-   uses: [D3], [GitHub Pages], [JSDoc], [Mocha], [Underscore]
-
 1. **[editable-website](https://editable.website)**&nbsp;
    [[code](https://github.com/michael/editable)]&ensp;
    <a href="https://github.com/michael/editable">
@@ -275,6 +295,16 @@ Awesome examples of SvelteKit in the wild. Visit **[awesome-sveltekit.janosh.dev
    A SvelteKit template for building CMS-free editable websites.<br>
 
    uses: [Tailwind], [AWS], [SQLite], [TypeScript], [PNPM]
+
+1. **[Layer Cake](https://layercake.graphics)**&nbsp;
+   [[code](https://github.com/mhkeller/layercake)]&ensp;
+   <a href="https://github.com/mhkeller/layercake">
+   <img src="https://img.shields.io/github/stars/mhkeller/layercake?logo=github" alt="GitHub stars" valign="middle">
+   </a>
+
+   Graphics framework for Svelte with colorful demo page. Can generate responsive graphics server-side that work without JavaScript.<br>
+
+   uses: [D3], [GitHub Pages], [JSDoc], [Mocha], [Underscore]
 
 1. **[Cryptgeon](https://cryptgeon.org)**&nbsp;
    [[code](https://github.com/cupcakearmy/cryptgeon/blob/-/packages/frontend)]&ensp;
@@ -356,6 +386,16 @@ Awesome examples of SvelteKit in the wild. Visit **[awesome-sveltekit.janosh.dev
 
    uses: [Astro], [PNPM], [TypeScript], [Tailwind]
 
+1. **[OpenPost](https://openpo.st)**&nbsp;
+   [[code](https://github.com/getopenpost/openpost/tree/main/apps/web)]&ensp;
+   <a href="https://github.com/getopenpost/openpost">
+   <img src="https://img.shields.io/github/stars/getopenpost/openpost?logo=github" alt="GitHub stars" valign="middle">
+   </a>
+
+   Self-hosted social media scheduler with an MCP server, CLI, and API.<br>
+
+   uses: [SvelteKit], [Go], [TypeScript], [Tailwind], [PNPM], [Docker], [SQLite], [PostgreSQL], [Playwright]
+
 1. **[tRPC-SvelteKit](https://icflorescu.github.io/trpc-sveltekit)**&nbsp;
    [[code](https://github.com/icflorescu/trpc-sveltekit)]&ensp;
    <a href="https://github.com/icflorescu/trpc-sveltekit">
@@ -395,6 +435,16 @@ Awesome examples of SvelteKit in the wild. Visit **[awesome-sveltekit.janosh.dev
    Blazing-fast and extremely lightweight AI-powered internet reader. Your AI-driven think tank assistant built with Rust, Tauri and Svelte.<br>
 
    uses: [Skeleton], [Rust], [Tauri], [Netlify]
+
+1. **[Joy of Code](https://joyofcode.xyz)**&nbsp;
+   [[code](https://github.com/matiadev/joy-of-code)]&ensp;
+   <a href="https://github.com/matiadev/joy-of-code">
+   <img src="https://img.shields.io/github/stars/matiadev/joy-of-code?logo=github" alt="GitHub stars" valign="middle">
+   </a>
+
+   🌸 Joy of Code is a digital garden growing curious minds.<br>
+
+   uses: [Playwright], [Vercel], [PNPM], [TypeScript], [remark], [rehype]
 
 1. **[SvelteKit static blog starter](https://sveltekit-static-starter.netlify.app)**&nbsp;
    [[code](https://github.com/josh-collinsworth/sveltekit-blog-starter)]&ensp;
@@ -446,6 +496,16 @@ Awesome examples of SvelteKit in the wild. Visit **[awesome-sveltekit.janosh.dev
 
    uses: [Playwright], [Vitest], [Iconify], [MarkedJS], [TypeScript], [PNPM], [Pocketbase], [Vercel], [Tailwind]
 
+1. **[ASM Editor](https://asm-editor.specy.app)**&nbsp;
+   [[code](https://github.com/Specy/asm-editor)]&ensp;
+   <a href="https://github.com/Specy/asm-editor">
+   <img src="https://img.shields.io/github/stars/Specy/asm-editor?logo=github" alt="GitHub stars" valign="middle">
+   </a>
+
+   A modern webapp to write, run and learn M68K assembly code.<br>
+
+   uses: [TypeScript], [Sass], [Monaco], [WASM]
+
 1. **[Svelte Widgets](https://svelte-widgets.janosh.dev)**&nbsp;
    [[code](https://github.com/janosh/svelte-widgets)]&ensp;
    <a href="https://github.com/janosh/svelte-widgets">
@@ -476,16 +536,6 @@ Awesome examples of SvelteKit in the wild. Visit **[awesome-sveltekit.janosh.dev
 
    uses: [CodeMirror], [Mapbox], [Docker]
 
-1. **[ASM Editor](https://asm-editor.specy.app)**&nbsp;
-   [[code](https://github.com/Specy/asm-editor)]&ensp;
-   <a href="https://github.com/Specy/asm-editor">
-   <img src="https://img.shields.io/github/stars/Specy/asm-editor?logo=github" alt="GitHub stars" valign="middle">
-   </a>
-
-   A modern webapp to write, run and learn M68K assembly code.<br>
-
-   uses: [TypeScript], [Sass], [Monaco], [WASM]
-
 1. **[Significa.co](https://significa.co)**&nbsp;
    [[code](https://github.com/significa/significa.co)]&ensp;
    <a href="https://github.com/significa/significa.co">
@@ -506,16 +556,6 @@ Awesome examples of SvelteKit in the wild. Visit **[awesome-sveltekit.janosh.dev
 
    uses: [TypeScript], [PNPM], [Vercel], [MDsveX], [Tailwind], [PostCSS], [Husky], [Playwright], [DaisyUI]
 
-1. **[Hexapipes](https://hexapipes.vercel.app)**&nbsp;
-   [[code](https://github.com/gereleth/hexapipes)]&ensp;
-   <a href="https://github.com/gereleth/hexapipes">
-   <img src="https://img.shields.io/github/stars/gereleth/hexapipes?logo=github" alt="GitHub stars" valign="middle">
-   </a>
-
-   Browser game where the goal is to correctly line up pipes placed on hexagonal puzzle pieces.<br>
-
-   uses: [Vercel]
-
 1. **[svelte-command-palette](https://svelte-command-palette.vercel.app)**&nbsp;
    [[code](https://github.com/rohitpotato/svelte-command-palette)]&ensp;
    <a href="https://github.com/rohitpotato/svelte-command-palette">
@@ -526,15 +566,15 @@ Awesome examples of SvelteKit in the wild. Visit **[awesome-sveltekit.janosh.dev
 
    uses: [TypeScript], [Playwright], [PostCSS], [Tailwind], [Release It], [Vercel]
 
-1. **[Auth starter app](https://passlock.dev)**&nbsp;
-   [[code](https://github.com/passlock-dev/passlock)]&ensp;
-   <a href="https://github.com/passlock-dev/passlock">
-   <img src="https://img.shields.io/github/stars/passlock-dev/passlock?logo=github" alt="GitHub stars" valign="middle">
+1. **[Hexapipes](https://hexapipes.vercel.app)**&nbsp;
+   [[code](https://github.com/gereleth/hexapipes)]&ensp;
+   <a href="https://github.com/gereleth/hexapipes">
+   <img src="https://img.shields.io/github/stars/gereleth/hexapipes?logo=github" alt="GitHub stars" valign="middle">
    </a>
 
-   SvelteKit template featuring Passkeys, Social Sign in and more.<br>
+   Browser game where the goal is to correctly line up pipes placed on hexagonal puzzle pieces.<br>
 
-   uses: [passlock], [Tailwind], [superforms], [lucia]
+   uses: [Vercel]
 
 1. **[Statue](https://statue.dev)**&nbsp;
    [[code](https://github.com/accretional/statue)]&ensp;
@@ -545,16 +585,6 @@ Awesome examples of SvelteKit in the wild. Visit **[awesome-sveltekit.janosh.dev
    A Svelte-based static site generator with built in component library.<br>
 
    uses: [GitHub Pages], [Cloudflare Pages], [Netlify]
-
-1. **[Intl Explorer](https://intl-explorer.com)**&nbsp;
-   [[code](https://github.com/jesperorb/intl-explorer)]&ensp;
-   <a href="https://github.com/jesperorb/intl-explorer">
-   <img src="https://img.shields.io/github/stars/jesperorb/intl-explorer?logo=github" alt="GitHub stars" valign="middle">
-   </a>
-
-   A tool for experimenting and trying out the ECMAScript Internationalization API.<br>
-
-   uses: [TypeScript], [PNPM], [Playwright], [Vercel], [svelte-highlight], [Husky], [commitlint]
 
 1. **[Svead](https://svead.pages.dev)**&nbsp;
    [[code](https://github.com/spences10/svead)]&ensp;
@@ -606,15 +636,25 @@ Awesome examples of SvelteKit in the wild. Visit **[awesome-sveltekit.janosh.dev
 
    uses: [SvelteKit], [Convex], [Better Auth], [Autumn], [Tailwind], [shadcn-svelte], [Cloudflare]
 
-1. **[OpenPost](https://openpo.st)**&nbsp;
-   [[code](https://github.com/getopenpost/openpost/tree/main/apps/web)]&ensp;
-   <a href="https://github.com/getopenpost/openpost">
-   <img src="https://img.shields.io/github/stars/getopenpost/openpost?logo=github" alt="GitHub stars" valign="middle">
+1. **[ConcertMash](https://concertmash.com)**&nbsp;
+   [[code](https://github.com/mcmxcdev/ConcertMash)]&ensp;
+   <a href="https://github.com/mcmxcdev/ConcertMash">
+   <img src="https://img.shields.io/github/stars/mcmxcdev/ConcertMash?logo=github" alt="GitHub stars" valign="middle">
    </a>
 
-   Self-hosted social media scheduler with an MCP server, CLI, and API.<br>
+   Easily generate a playlist for your upcoming concerts based on selected artists!<br>
 
-   uses: [SvelteKit], [Go], [TypeScript], [Tailwind], [PNPM], [Docker], [SQLite], [PostgreSQL], [Playwright]
+   uses: [TypeScript], [Tailwind], [Spotify Web API], [Filepond], [PNPM], [Netlify]
+
+1. **[Team Health Check](https://team-health-check-coral.vercel.app)**&nbsp;
+   [[code](https://github.com/codehub-kirans/team-health-check)]&ensp;
+   <a href="https://github.com/codehub-kirans/team-health-check">
+   <img src="https://img.shields.io/github/stars/codehub-kirans/team-health-check?logo=github" alt="GitHub stars" valign="middle">
+   </a>
+
+   A tool to visualize historical agile scrum team performance based on behavior anchors.<br>
+
+   uses: [PicoCSS], [Pocketbase], [Vercel]
 
 1. **[MonoMap](https://monomap.app)**&nbsp;
    [[code](https://github.com/tehnika-mk/monomap)]&ensp;
@@ -650,6 +690,12 @@ Awesome examples of SvelteKit in the wild. Visit **[awesome-sveltekit.janosh.dev
 
    uses: [TypeScript], [SCSS], [PostCSS], [Motion One], [OGL], [WebGL], [Directus], [Swell Commerce], [Vercel]
 
+1. **[Intl Explorer](https://intl-explorer.com)**
+
+   A tool for experimenting and trying out the ECMAScript Internationalization API.<br>
+
+   uses: [TypeScript], [PNPM], [Playwright], [Vercel], [svelte-highlight], [Husky], [commitlint]
+
 [airtable]: https://airtable.com
 [algolia]: https://algolia.com
 [astro]: https://astro.build
@@ -671,17 +717,20 @@ Awesome examples of SvelteKit in the wild. Visit **[awesome-sveltekit.janosh.dev
 [d3]: https://d3js.org
 [daisyui]: https://daisyui.com
 [directus]: https://directus.com
+[django]: https://djangoproject.com
 [docker]: https://docker.com
 [drizzle]: https://orm.drizzle.team
 [dynamodb]: https://aws.amazon.com/dynamodb
 [echarts]: https://github.com/apache/echarts
 [electron]: https://electronjs.org
 [ffmpeg]: https://ffmpeg.org
+[filepond]: https://pqina.nl/filepond
 [flutter]: https://flutter.dev
 [github pages]: https://pages.github.com
 [gitpod]: https://gitpod.io
 [go]: https://go.dev
 [google tag manager]: https://tagmanager.google.com
+[gsap]: https://gsap.com
 [highlight.js]: https://highlightjs.org
 [huggingface hub]: https://github.com/huggingface/huggingface_hub
 [huggingface inference]: https://github.com/huggingface/text-generation-inference
@@ -692,13 +741,13 @@ Awesome examples of SvelteKit in the wild. Visit **[awesome-sveltekit.janosh.dev
 [katex]: https://github.com/KaTeX/KaTeX
 [libvips]: https://libvips.org
 [lodash]: https://lodash.com
-[lucia]: https://github.com/lucia-auth/lucia
 [mapbox]: https://mapbox.com
 [maplibre]: https://maplibre.org
 [markedjs]: https://marked.js.org
 [matter.js]: https://brm.io/matter-js
 [mdsvex]: https://github.com/pngwn/MDsveX
 [mdsvexamples]: https://github.com/mattjennings/mdsvexamples
+[meilisearch]: https://meilisearch.com
 [mocha]: https://mochajs.org
 [monaco]: https://microsoft.github.io/monaco-editor
 [motion one]: https://motion.dev
@@ -708,7 +757,7 @@ Awesome examples of SvelteKit in the wild. Visit **[awesome-sveltekit.janosh.dev
 [notion]: https://notion.com
 [octokit]: https://github.com/octokit/octokit.js
 [ogl]: https://github.com/oframe/ogl
-[passlock]: https://github.com/passlock-dev/passlock
+[picocss]: https://picocss.com
 [plausible]: https://plausible.io
 [playwright]: https://playwright.dev
 [pm2]: https://pm2.io
@@ -732,10 +781,10 @@ Awesome examples of SvelteKit in the wild. Visit **[awesome-sveltekit.janosh.dev
 [shadcn-svelte]: https://shadcn-svelte.com
 [shiki]: https://shiki.style
 [skeleton]: https://skeleton.dev
+[spotify web api]: https://github.com/JMPerez/spotify-web-api-js
 [sqlite]: https://sqlite.org
 [storyblok]: https://storyblok.com
 [storybook]: https://storybook.js.org
-[superforms]: https://github.com/ciscoheat/sveltekit-superforms
 [svelte-enhanced-img]: https://svelte.dev/docs/kit/images#sveltejs-enhanced-img
 [svelte-highlight]: https://github.com/metonym/svelte-highlight
 [svelte-intl-precompile]: https://github.com/cibernox/svelte-intl-precompile

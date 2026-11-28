@@ -26,6 +26,7 @@ it(`folds case, accents and whitespace, keeps typed accents and field boundaries
   const site = (title: string, extra: Partial<Site> = {}): Site => ({
     title,
     slug: title,
+    stars_per_year: 0,
     url: `https://example.com`,
     tags: [`tag one`],
     uses: [`Tool`],

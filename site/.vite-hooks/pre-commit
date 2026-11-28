@@ -1,0 +1,7 @@
+# the dispatcher runs this from the repo root with site/node_modules/.bin on PATH
+vp staged --cwd site
+# lint-staged only sees files under site/, so check the content files above it here. The tests
+# read the working tree, not the staged blobs: CI checks what actually lands.
+if git diff --cached --name-only | grep -qE '^(sites\.yml|tools\.yml|readme\.md|site/static/screenshots/.+)$'; then
+  (cd site && vp test run tests/unit/content.test.ts tests/unit/enrich-sites.test.ts)
+fi

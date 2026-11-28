@@ -10,7 +10,7 @@ on:
     - cron: '0 0 1 * *' # monthly link check
 
 jobs:
-  prek:
+  lint:
     if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     steps:
@@ -23,15 +23,22 @@ jobs:
         # installs itself); pnpm fails CI installs on unapproved build scripts, so deny it
         run: &pnpm-install corepack enable && pnpm install --allow-build '!puppeteer'
         working-directory: site
-      # the vp-staged prek hook is a no-op without staged files, so check everything here
+      # the pre-commit hook only checks staged files, so check everything here
       - name: Format, lint and type-check
         run: |
           pnpm exec svelte-kit sync # generates node_modules/$app/tsconfig.json which tsconfig.json extends
           pnpm exec vp check
           pnpm exec svelte-check --threshold error
         working-directory: site
-      - name: Run prek
-        uses: j178/prek-action@v3.1.0
+      # nothing here benefits from uv's cache, and its post step fails on a cold one
+      - uses: astral-sh/setup-uv@v10.4.0
+        with:
+          enable-cache: false
+      # crate-ci/typos's action rejects CLI flags in its `files` input, so run the PyPI
+      # build directly. The generated metadata holds GitHub profile names (Linz,
+      # Automattic) that aren't typos.
+      - name: Check spelling
+        run: uvx typos@1.52.2 --exclude site/src/site-metadata.yml
 
   link-check:
     runs-on: ubuntu-latest

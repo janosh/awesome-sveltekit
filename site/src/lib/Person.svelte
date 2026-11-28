@@ -22,15 +22,22 @@
 </span>
 
 <style>
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: 4pt;
+    padding: 1pt 8pt 1pt 1pt;
+    border-radius: 2em;
+    background: rgba(255, 255, 255, 0.06);
+    white-space: nowrap;
+  }
   a {
-    margin-left: 5pt;
-    vertical-align: -2pt;
+    display: flex;
+    font-size: 0.8em;
   }
   img {
-    width: 4ex;
-    height: 4ex;
+    width: 2.8ex;
+    height: 2.8ex;
     border-radius: 50%;
-    margin: 5pt;
-    vertical-align: middle;
   }
 </style>

@@ -4,22 +4,22 @@
 
   let {
     site,
-    // Width/height used only for aspect ratio to avoid content shift on img load
-    width = 800,
-    height = 600,
     resolution = ``,
     ...rest
   }: {
     site: Site
-    width?: number
-    height?: number
     resolution?: `.small` | ``
   } & HTMLAttributes<HTMLImageElement> = $props()
-
-  let src = $derived(`/screenshots/${site.slug}${resolution}.avif`)
 </script>
 
-<img {src} alt="Screenshot of {site.title}" {width} {height} {...rest} />
+<!-- width/height only set the aspect ratio to avoid layout shift while the image loads -->
+<img
+  src="/screenshots/{site.slug}{resolution}.avif"
+  alt="Screenshot of {site.title}"
+  width="800"
+  height="600"
+  {...rest}
+/>
 
 <style>
   img {

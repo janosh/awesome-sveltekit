@@ -140,6 +140,15 @@
   date_created: 2018-10-18
   date_added: 2022-03-24
 
+- title: ConcertMash
+  url: https://concertmash.com
+  repo: https://github.com/mcmxcdev/ConcertMash
+  description: Easily generate a playlist for your upcoming concerts based on selected artists!
+  uses: [TypeScript, Tailwind, Spotify Web API, Filepond, PNPM, Netlify]
+  tags: [music, playlist-generator]
+  date_created: 2022-03-15
+  date_added: 2022-03-24
+
 - title: Svelte Material UI
   url: https://sveltematerialui.com
   repo: https://github.com/hperrin/svelte-material-ui
@@ -269,6 +278,21 @@
   date_created: 2020-04-27
   date_added: 2022-08-23
 
+- title: Joy of Code
+  url: https://joyofcode.xyz
+  repo: https://github.com/matiadev/joy-of-code
+  description: 🌸 Joy of Code is a digital garden growing curious minds.
+  uses:
+    - Playwright
+    - Vercel
+    - PNPM
+    - TypeScript
+    - remark
+    - rehype
+  tags: [blog, community, cms]
+  date_created: 2020-10-19
+  date_added: 2022-08-31
+
 - title: QWER
   url: https://svelte-qwer.vercel.app
   repo: https://github.com/kwchang0831/svelte-QWER
@@ -341,7 +365,6 @@
 
 - title: Intl Explorer
   url: https://intl-explorer.com
-  repo: https://github.com/jesperorb/intl-explorer
   description: A tool for experimenting and trying out the ECMAScript Internationalization API.
   uses: [TypeScript, PNPM, Playwright, Vercel, svelte-highlight, Husky, commitlint]
   tags: [education, tutorials, web dev, interactive, playground]
@@ -415,6 +438,14 @@
   date_created: 2023-04-04
   date_added: 2023-05-11
 
+- title: Team Health Check
+  url: https://team-health-check-coral.vercel.app
+  repo: https://github.com/codehub-kirans/team-health-check
+  description: A tool to visualize historical agile scrum team performance based on behavior anchors.
+  uses: [PicoCSS, Pocketbase, Vercel]
+  tags: [agile team health, agile spotify, team health check]
+  date_created: 2023-05-05
+  date_added: 2023-05-14
 - title: SvelteLab
   url: https://sveltelab.dev
   repo: https://github.com/sveltelab/sveltelab
@@ -505,15 +536,6 @@
   tags: [photos, photo-gallery, self-hosted, backup-tool, media]
   date_created: 2022-02-03
   date_added: 2024-01-22
-
-- title: Auth starter app
-  url: https://passlock.dev
-  repo: https://github.com/passlock-dev/passlock
-  description: SvelteKit template featuring Passkeys, Social Sign in and more.
-  uses: [passlock, Tailwind, superforms, lucia]
-  tags: [security, authentication, passkeys, template]
-  date_created: 2024-04-22
-  date_added: 2024-05-17
 
 - title: Svead
   url: https://svead.pages.dev
@@ -721,3 +743,37 @@
   tags: [education, web dev, programming]
   date_created: 2022-03-28
   date_added: 2026-10-30
+
+- title: wanderer
+  url: https://wanderer.to
+  repo: https://github.com/open-wanderer/wanderer
+  site_src: https://github.com/open-wanderer/wanderer/tree/dev/web
+  description: Self-hosted trail database to plan, record and share hikes and bike rides
+    on interactive maps.
+  uses: [SvelteKit, Go, PocketBase, Meilisearch, MapLibre, Tailwind, Three.js, Chart.js, Docker, Playwright, Vitest]
+  tags: [self-hosted, maps, hiking, open source]
+  date_created: 2024-01-27
+  date_added: 2026-11-28
+
+- title: AdventureLog
+  url: https://adventurelog.app
+  repo: https://github.com/seanmorley15/adventurelog
+  site_src: https://github.com/seanmorley15/adventurelog/tree/main/frontend
+  description: Self-hostable travel tracker and trip planner for logging visited places on
+    a world map and planning itineraries.
+  uses: [SvelteKit, Python, Django, DaisyUI, Tailwind, MapLibre, GSAP, Docker, Playwright, Vitest]
+  tags: [self-hosted, travel, maps, open source]
+  date_created: 2024-03-29
+  date_added: 2026-11-28
+
+- title: freehire
+  url: https://freehire.me
+  repo: https://github.com/strelov1/freehire
+  site_src: https://github.com/strelov1/freehire/tree/main/web
+  description: Open-source search engine for job seekers that aggregates postings from
+    company career pages and applicant tracking systems.
+  uses: [SvelteKit, Go, TypeScript, Tailwind, PostgreSQL, Meilisearch, mdsvex, Playwright, Vitest, PNPM, Docker]
+  tags: [jobs, search, self-hosted, open source]
+  date_created: 2026-06-07
+  date_added: 2026-11-28
+

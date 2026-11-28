@@ -64,7 +64,7 @@ test(`filters and sorts the site list, mirroring state in URL params`, async ({
   await expect(page).toHaveURL(/\?sort=date&order=asc$/)
   await page.getByRole(`radio`, { name: `GitHub Stars` }).click()
   await page.getByRole(`button`, { name: /Sorted ascending/ }).click()
-  await expect(page).toHaveURL(/\/$/)
+  await expect(page).toHaveURL(/\?sort=stars$/)
 
   // Sorting reorders the list itself, not just the URL
   const desc_stars = await star_counts()
@@ -72,6 +72,11 @@ test(`filters and sorts the site list, mirroring state in URL params`, async ({
   expect(desc_stars).toEqual(desc_stars.toSorted((star_a, star_b) => star_b - star_a))
   await page.getByRole(`button`, { name: /Sorted descending/ }).click()
   await expect.poll(star_counts).toEqual(desc_stars.toReversed())
+
+  // The default sort (stars per year, descending) drops both params again
+  await page.getByRole(`button`, { name: /Sorted ascending/ }).click()
+  await page.getByRole(`radio`, { name: `Stars / Year` }).click()
+  await expect(page).toHaveURL(/\/$/)
 })
 
 test(`restores filter and sort state from URL params`, async ({ page }) => {
@@ -102,7 +107,7 @@ test(`restores filter and sort state from URL params`, async ({ page }) => {
   })
   // MultiSelect only renders its placeholder while nothing is selected
   await expect(page.getByPlaceholder(`Filter by tag...`)).toBeVisible()
-  await expect(page.getByRole(`radio`, { name: `GitHub Stars` })).toBeChecked()
+  await expect(page.getByRole(`radio`, { name: `Stars / Year` })).toBeChecked()
   await expect(page.getByRole(`button`, { name: /Sorted descending/ })).toBeVisible()
   // Unmanaged params survive, unknown managed ones are dropped, and managed
   // params keep their position instead of being shuffled to the end
@@ -214,21 +219,31 @@ test(`detail page renders meta tags and an aligned definition list`, async ({ pa
     expect(await page.locator(`html`).getAttribute(`data-copied`)).toBe(href)
   }
 
-  // The tags row wraps at this width. Wrapped chips must stay inside the value
-  // column instead of spilling back under the label.
-  await page.setViewportSize({ width: 1000, height: 900 })
-  const label_right = await page
-    .locator(`main dl > dt`)
-    .filter({ hasText: `Tags` })
-    .evaluate((node) => node.getBoundingClientRect().right)
-  const chips = await page
-    .locator(`main dl > dd.chips`)
-    .first()
-    .locator(`span`)
-    .evaluateAll((nodes) => nodes.map((node) => node.getBoundingClientRect()))
-
-  expect(new Set(chips.map((chip) => Math.round(chip.top))).size).toBeGreaterThan(1)
-  for (const chip of chips) expect(chip.left).toBeGreaterThan(label_right)
+  // Beside the screenshot the tags row wraps, and wrapped chips must stay inside the
+  // value column instead of spilling back under the label. Once the details column
+  // gets narrow, labels stack above their values instead.
+  const tag_layout = async (width: number) => {
+    await page.setViewportSize({ width, height: 900 })
+    const label = await page
+      .locator(`main dl > dt`)
+      .filter({ hasText: `Tags` })
+      .evaluate((node) => node.getBoundingClientRect().toJSON() as DOMRect)
+    const chips = await page
+      .locator(`main dl > dd.chips`)
+      .first()
+      .locator(`> *`)
+      .evaluateAll((nodes) =>
+        nodes.map((node) => node.getBoundingClientRect().toJSON() as DOMRect),
+      )
+    return { label, chips }
+  }
+  const wide = await tag_layout(1250)
+  expect(new Set(wide.chips.map((chip) => Math.round(chip.top))).size).toBeGreaterThan(1)
+  for (const chip of wide.chips) expect(chip.left).toBeGreaterThan(wide.label.right)
+  const narrow = await tag_layout(1000)
+  for (const chip of narrow.chips) {
+    expect(chip.top).toBeGreaterThanOrEqual(narrow.label.bottom)
+  }
 
   // Sites without a repo drop to plain text without leaking an href onto spans
   await page.goto(`/jschallenger`, { waitUntil: `networkidle` })
@@ -239,6 +254,25 @@ test(`detail page renders meta tags and an aligned definition list`, async ({ pa
     `Tags`,
     `Uses`,
   ])
+})
+
+test(`shared tags link to the landing page filtered by that tag`, async ({ page }) => {
+  await page.setViewportSize({ width: 1400, height: 900 })
+  await page.goto(`/open-webui`, { waitUntil: `networkidle` })
+  const tags = page.locator(`main dl > dd.chips`).first()
+  // Only tags the landing page offers as filters (3+ sites) link: on 1 site the link
+  // would list just this one, on 2 the landing page would ignore the param entirely
+  for (const tag of [`chatbot`, `large language models`]) {
+    await expect(tags.locator(`span`, { hasText: new RegExp(`^${tag}$`) })).toBeVisible()
+    await expect(tags.getByRole(`link`, { name: tag })).toHaveCount(0)
+  }
+
+  await tags.getByRole(`link`, { name: `AI`, exact: true }).click()
+  await expect(page).toHaveURL(`/?tags=AI`)
+  const selected_tags = page.locator(`ul.selected`).first().locator(`li`)
+  await expect(selected_tags).toHaveCount(1)
+  await expect(selected_tags.first()).toContainText(`AI`)
+  await expect(page.locator(`ol > li`, { hasText: `Open WebUI` })).toBeVisible()
 })
 
 test(`shows 404 page for invalid slugs`, async ({ page }) => {

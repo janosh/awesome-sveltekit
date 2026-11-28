@@ -2,7 +2,7 @@
 // the fetched GitHub data in site-metadata.yml. Build-time only: importing
 // marked here keeps it out of the client bundle.
 
-import { CORE_SCHEMA, load } from 'js-yaml'
+import { parse_yaml } from 'svelte-widgets/yaml'
 import { marked } from 'marked'
 import fs from 'node:fs'
 import type { Site, SiteAuthor } from '../lib/index.ts'
@@ -49,9 +49,7 @@ export const metadata_path = `src/site-metadata.yml`
 // Missing metadata is fine (nothing fetched yet); a missing sites.yml is not.
 export const load_metadata = (): SiteMetadata =>
   fs.existsSync(metadata_path)
-    ? (load(fs.readFileSync(metadata_path, `utf8`), {
-        schema: CORE_SCHEMA,
-      }) as SiteMetadata)
+    ? (parse_yaml(fs.readFileSync(metadata_path, `utf8`)) as SiteMetadata)
     : {}
 
 function describe(markdown: string) {
@@ -59,7 +57,23 @@ function describe(markdown: string) {
   return { description: html, description_text: html_to_text(html) }
 }
 
-export function enrich_sites(raw_sites: Site[], metadata: SiteMetadata): Site[] {
+const day_ms = 86_400_000
+// Popularity relative to age, so young fast-growing projects can outrank older ones with
+// more total stars. Ages under 3 months count as 3 months: a weeks-old repo can't top the
+// list. Baked into the site data at build time so prerendered and hydrated orders agree.
+export const stars_per_year = (stars: number, date_created: string, now: number) =>
+  stars / Math.max((now - Date.parse(date_created)) / (365.25 * day_ms), 0.25)
+
+// Ages are measured to the latest date_added, not the clock: adding a site is when metadata
+// gets fetched, and the result stays identical across builds, caches and midnight
+const latest_added = (sites: Site[]) =>
+  Math.max(...sites.map(({ date_added }) => Date.parse(date_added)))
+
+export function enrich_sites(
+  raw_sites: Site[],
+  metadata: SiteMetadata,
+  now = latest_added(raw_sites),
+): Site[] {
   const seen_slugs = new Set<string>()
 
   return raw_sites.map(({ description, ...site }) => {
@@ -75,18 +89,17 @@ export function enrich_sites(raw_sites: Site[], metadata: SiteMetadata): Site[] 
           )
         : site.tags
 
+    const fetched = metadata[slug]
     return {
       ...site,
-      ...metadata[slug],
+      ...fetched,
       slug,
       tags,
+      stars_per_year: stars_per_year(fetched?.repo_stars ?? 0, site.date_created, now),
       ...(description === undefined ? {} : describe(description)),
     }
   })
 }
 
 export const load_sites = (): Site[] =>
-  enrich_sites(
-    load(fs.readFileSync(sites_path, `utf8`), { schema: CORE_SCHEMA }) as Site[],
-    load_metadata(),
-  )
+  enrich_sites(parse_yaml(fs.readFileSync(sites_path, `utf8`)) as Site[], load_metadata())

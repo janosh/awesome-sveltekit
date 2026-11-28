@@ -1,7 +1,10 @@
 {
   "extends": "$app/tsconfig",
   "compilerOptions": {
-    "strict": true
+    "strict": true,
+    // svelte-check is the only Svelte-aware linter for script-only names; oxlint skips .svelte
+    "noUnusedLocals": true,
+    "noUnusedParameters": true
   },
   "include": ["src", "tests", "*"]
 }

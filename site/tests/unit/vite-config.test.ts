@@ -13,7 +13,8 @@ it.each([
   vi.stubEnv(`VITEST`, vitest)
   const server = { config: { logger: { info: vi.fn(), warn: vi.fn() } } }
   const { configureServer } = run_site_tasks(env)
-  if (typeof configureServer !== `function`) throw new Error(`expected a hook function`)
+  if (typeof configureServer !== `function`)
+    throw new TypeError(`expected a hook function`)
   void configureServer.call({} as never, server as unknown as ViteDevServer)
   expect(spawn).toHaveBeenCalledTimes(expected)
   vi.mocked(spawn).mockClear()

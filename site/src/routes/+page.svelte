@@ -1,31 +1,25 @@
 <script lang="ts">
   import { goto } from '$app/navigation'
-  import { Filters, type Site, SiteList } from '#lib'
+  import { Filters, SiteList } from '#lib'
   import {
+    count_by,
     filters,
     filters_from_query,
-    filters_to_query,
+    filter_url_entries,
     search_matcher,
     search_text,
+    sort_value,
     sorted,
+    tag_options,
   } from '#lib/state.svelte.ts'
   import { repository } from '#site/package.json'
   import sites from '../../../sites.yml'
   import { onMount } from 'svelte'
+  import { sync_url_params } from 'svelte-widgets/browser'
   import { ContributorList, Icon } from 'svelte-widgets'
   import { GitHub, PullRequest, Sunglasses } from 'svelte-widgets/icons'
 
   let { data } = $props()
-
-  const count_by = (values: string[]) => {
-    const counts: Record<string, number> = {}
-    for (const value of values) counts[value] = (counts[value] ?? 0) + 1
-    return Object.entries(counts)
-  }
-
-  const tags = count_by(sites.flatMap((site) => site.tags))
-    .filter(([, count]) => count > 2)
-    .toSorted(([tag_a], [tag_b]) => tag_a.localeCompare(tag_b))
 
   const contributor_names = sites.flatMap((site) =>
     (site.contributors ?? []).map(({ name }) => name),
@@ -47,23 +41,22 @@
   // (which remounts this component). Reading page.url.searchParams is off
   // limits with prerendering enabled, hence location and post-hydration.
   let url_synced = false
-  onMount(() => filters_from_query(location.search, { tags, contributors }))
+  onMount(() => filters_from_query(location.search, { tags: tag_options, contributors }))
   // Mirror every subsequent change back into the URL. Compare against location,
   // not page.url, which shallow navigation leaves stale.
   $effect(() => {
-    const url = new URL(location.href)
-    url.search = filters_to_query(url)
+    const entries = filter_url_entries()
     // The first run only mirrors back the state just restored above. Skipping
     // it also avoids navigating before the router has started.
-    if (url_synced && url.href !== location.href)
-      goto(url, { shallow: true, replace: true })
+    if (url_synced)
+      sync_url_params(entries, location, (url) =>
+        goto(url, { shallow: true, replace: true }),
+      )
     url_synced = true
   })
 
   let matching_sites = $derived.by(() => {
     const sort_factor = sorted.order === `desc` ? 1 : -1
-    const sort_value = (site: Site) =>
-      sorted.by === `stars` ? (site.repo_stars ?? 0) : Date.parse(site.date_created)
     // the selected labels don't vary per site, so resolve them once
     const tag_labels = filters.tags.map(({ label }) => label)
     const contributor_labels = filters.contributors.map(({ label }) => label)
@@ -82,7 +75,8 @@
         return query_match && tag_match && contributor_match
       })
       .toSorted(
-        (site_a, site_b) => sort_factor * (sort_value(site_b) - sort_value(site_a)),
+        (site_a, site_b) =>
+          sort_factor * (sort_value(site_b, sorted.by) - sort_value(site_a, sorted.by)),
       )
   })
 
@@ -107,7 +101,7 @@
     {sites.length} Awesome Examples of SvelteKit in the Wild
   </h1>
 
-  <Filters {tags} {contributors} />
+  <Filters tags={tag_options} {contributors} />
 
   {#if matching_sites.length < sites.length}
     <p>

@@ -14,6 +14,10 @@ import type { Site } from './src/lib/index.ts'
 // puppeteer/sharp stay out of the esbuild-bundled vite config and dev + CI run
 // the identical entrypoint. Opt out with AUTO_SITE_TASKS=0. Skipped under vitest, whose
 // server would otherwise fetch metadata and rewrite generated files mid-test.
+// Without GH_TOKEN, --lenient skips the GitHub metadata fetch and the homepage's
+// contributor list falls back to GitHub's 60 requests/hour anonymous limit (an empty
+// list hides it). Start dev with the token gh keeps in the system keychain to get both:
+//   GH_TOKEN=$(gh auth token) pnpm exec vp dev
 export const run_site_tasks = (env: Record<string, string>): Plugin => ({
   name: `run-site-tasks-on-dev-start`,
   apply: `serve`,

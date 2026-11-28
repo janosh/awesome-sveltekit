@@ -1,6 +1,6 @@
 // This file parses sites.yml, then updates the list of sites in the readme.
 
-import { load } from 'js-yaml'
+import { parse_yaml } from 'svelte-widgets/yaml'
 import fs from 'node:fs'
 import { load_sites, repo_handle } from './enrich-sites.ts'
 
@@ -38,7 +38,7 @@ export function update_readme(options: { readme_path?: string } = {}): void {
     .join(`\n`)
 
   const uses_links = Object.entries(
-    load(fs.readFileSync(`../tools.yml`, `utf8`)) as Record<string, string>,
+    parse_yaml(fs.readFileSync(`../tools.yml`, `utf8`)) as Record<string, string>,
   )
     .map(([name, url]) => `[${name}]: ${url}`)
     .join(`\n`)

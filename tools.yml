@@ -19,17 +19,20 @@ cytoscape.js: https://js.cytoscape.org
 d3: https://d3js.org
 daisyui: https://daisyui.com
 directus: https://directus.com
+django: https://djangoproject.com
 docker: https://docker.com
 drizzle: https://orm.drizzle.team
 dynamodb: https://aws.amazon.com/dynamodb
 echarts: https://github.com/apache/echarts
 electron: https://electronjs.org
 ffmpeg: https://ffmpeg.org
+filepond: https://pqina.nl/filepond
 flutter: https://flutter.dev
 github pages: https://pages.github.com
 gitpod: https://gitpod.io
 go: https://go.dev
 google tag manager: https://tagmanager.google.com
+gsap: https://gsap.com
 highlight.js: https://highlightjs.org
 huggingface hub: https://github.com/huggingface/huggingface_hub
 huggingface inference: https://github.com/huggingface/text-generation-inference
@@ -40,13 +43,13 @@ jsdom: https://github.com/jsdom/jsdom
 katex: https://github.com/KaTeX/KaTeX
 libvips: https://libvips.org
 lodash: https://lodash.com
-lucia: https://github.com/lucia-auth/lucia
 mapbox: https://mapbox.com
 maplibre: https://maplibre.org
 markedjs: https://marked.js.org
 matter.js: https://brm.io/matter-js
 mdsvex: https://github.com/pngwn/MDsveX
 mdsvexamples: https://github.com/mattjennings/mdsvexamples
+meilisearch: https://meilisearch.com
 mocha: https://mochajs.org
 monaco: https://microsoft.github.io/monaco-editor
 motion one: https://motion.dev
@@ -56,7 +59,7 @@ nginx: https://nginx.org
 notion: https://notion.com
 octokit: https://github.com/octokit/octokit.js
 ogl: https://github.com/oframe/ogl
-passlock: https://github.com/passlock-dev/passlock
+picocss: https://picocss.com
 plausible: https://plausible.io
 playwright: https://playwright.dev
 pm2: https://pm2.io
@@ -80,10 +83,10 @@ sentry: https://sentry.io
 shadcn-svelte: https://shadcn-svelte.com
 shiki: https://shiki.style
 skeleton: https://skeleton.dev
+spotify web api: https://github.com/JMPerez/spotify-web-api-js
 sqlite: https://sqlite.org
 storyblok: https://storyblok.com
 storybook: https://storybook.js.org
-superforms: https://github.com/ciscoheat/sveltekit-superforms
 svelte-enhanced-img: https://svelte.dev/docs/kit/images#sveltejs-enhanced-img
 svelte-highlight: https://github.com/metonym/svelte-highlight
 svelte-intl-precompile: https://github.com/cibernox/svelte-intl-precompile

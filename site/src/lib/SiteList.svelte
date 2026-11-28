@@ -3,7 +3,7 @@
   import { resolve } from '$app/paths'
   import { filters } from './state.svelte.ts'
   import { highlight_matches } from 'svelte-widgets/attachments'
-  import { is_editable_event_target } from 'svelte-widgets/utils'
+  import { is_editable_event_target } from 'svelte-widgets/shortcuts'
   import { flip } from 'svelte/animate'
   import type { HTMLAttributes } from 'svelte/elements'
   import { fade } from 'svelte/transition'

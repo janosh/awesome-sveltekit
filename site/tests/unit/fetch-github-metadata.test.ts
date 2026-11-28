@@ -1,5 +1,5 @@
 import fs from 'node:fs'
-import { load } from 'js-yaml'
+import { parse_yaml } from 'svelte-widgets/yaml'
 import { afterEach, expect, it, vi } from 'vite-plus/test'
 import { load_sites, repo_handle } from '../../src/tasks/enrich-sites.ts'
 import { fetch_github_metadata } from '../../src/tasks/fetch-github-metadata.ts'
@@ -39,7 +39,7 @@ it(`isolates a failing site, keeps its old entry, writes the rest and still fail
   await expect(fetch_github_metadata({ action: `update-existing` })).rejects.toThrow(
     `GitHub fetch failed for: ${broken.title}`,
   )
-  const written = load(write.mock.calls[0][1] as string) as Record<string, unknown>
+  const written = parse_yaml(write.mock.calls[0][1] as string) as Record<string, unknown>
   expect(written[other.slug]).toEqual({
     repo_stars: 42,
     contributors: [{ avatar: `a`, github: `x`, name: `x` }],
@@ -49,4 +49,8 @@ it(`isolates a failing site, keeps its old entry, writes the rest and still fail
     contributors: old_broken?.contributors,
   })
   for (const { slug } of repo_sites) expect(written).toHaveProperty([slug])
+  // a site that lost its repo drops its old GitHub data instead of showing stale stars
+  for (const { slug, repo } of load_sites()) {
+    if (!repo) expect(written).not.toHaveProperty([slug])
+  }
 })

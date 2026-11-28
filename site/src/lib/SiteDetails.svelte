@@ -1,10 +1,13 @@
 <script lang="ts">
+  import { resolve } from '$app/paths'
+  import { url_with_params } from 'svelte-widgets/browser'
   import { CopyButton, Icon } from 'svelte-widgets'
   import { Account, GitHub, NPM, Project, Stack, Star, Tag } from 'svelte-widgets/icons'
   import uses_links from '../../../tools.yml'
   import { tooltip } from 'svelte-widgets/attachments'
   import type { HTMLAttributes } from 'svelte/elements'
   import type { Site } from './index.ts'
+  import { tag_options } from './state.svelte.ts'
   import Person from './Person.svelte'
   import Screenshot from './Screenshot.svelte'
 
@@ -14,6 +17,8 @@
   }: HTMLAttributes<HTMLElementTagNameMap[`section`]> & {
     site: Site
   } = $props()
+  // tags the landing page can filter by link to it, filtered by that tag
+  const tag_counts = new Map(tag_options)
   let { title, url, tags, uses, contributors, date_created, repo_stars, repo, npm } =
     $derived(site)
 
@@ -61,16 +66,11 @@
           {contributors.length > 1 ? `Contributors` : `Creator`}
         </svelte:element>
       </dt>
+      <!-- most active first, wrapping into chips so a long list stays a few rows tall -->
       <dd>
-        {#if contributors.length > 1}
-          <ol>
-            {#each contributors as person (person.name)}
-              <li><Person {person} /></li>
-            {/each}
-          </ol>
-        {:else}
-          <Person person={contributors[0]} />
-        {/if}
+        {#each contributors as person (person.name)}
+          <Person {person} />
+        {/each}
       </dd>
     {/if}
     {#if date_created}
@@ -90,7 +90,20 @@
       <dt><Icon icon={Tag} />Tags</dt>
       <dd class="chips">
         {#each tags as tag (tag)}
-          <span>{tag}</span>
+          {@const count = tag_counts.get(tag)}
+          {#if count}
+            <a
+              href={url_with_params([[`tags`, tag]], {
+                pathname: resolve(`/`),
+                search: ``,
+                hash: ``,
+              })}
+              title="All {count} sites tagged {tag}"
+              {@attach tooltip()}>{tag}</a
+            >
+          {:else}
+            <span>{tag}</span>
+          {/if}
         {/each}
       </dd>
     {/if}
@@ -115,6 +128,9 @@
     justify-content: space-between;
     align-items: center;
     font-size: 2rem;
+    /* line up with the top edge of the screenshot beside it */
+    margin-top: 0;
+    line-height: 1;
   }
   h1 small {
     font-size: 14pt;
@@ -144,11 +160,13 @@
   /* two columns so labels and values each line up, however the values wrap */
   dl {
     display: grid;
-    grid-template-columns: auto 1fr;
+    grid-template-columns: auto minmax(0, 1fr);
   }
   :is(dt, dd) {
     display: flex;
     align-items: center;
+    /* wrapped lines stack from the top, so a label sits beside its first line of values */
+    align-content: start;
     flex-wrap: wrap;
     gap: 6pt;
     margin: 0;
@@ -161,20 +179,33 @@
   dd {
     justify-content: end;
   }
-  dd ol {
-    margin: 0;
-    line-height: 1.6em;
-  }
   dd.chips > * {
     background-color: rgba(255, 255, 255, 0.1);
     line-height: 1.2em;
     padding: 1pt 3pt;
     border-radius: 3pt;
+    /* a multi-word tag moves to the next line whole instead of wrapping inside its chip */
+    white-space: nowrap;
   }
-  @media (max-width: 750px) {
+  @media (max-width: 900px) {
     aside {
       max-width: 500px;
       margin: auto;
+    }
+  }
+  /* narrow details column (phones, or beside the screenshot on mid-size screens): each
+  label above its values, which then get the full width */
+  section {
+    container-type: inline-size;
+  }
+  @container (max-width: 520px) {
+    dl {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    dd {
+      justify-content: start;
+      border-top: none;
+      padding-top: 0;
     }
   }
 </style>

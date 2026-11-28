@@ -1,4 +1,6 @@
-import { create_term_matcher } from 'svelte-widgets/utils'
+import { string_from_param, type UrlParamEntry } from 'svelte-widgets/browser'
+import { create_term_matcher } from 'svelte-widgets/match'
+import sites from '../../../sites.yml'
 import type { Site } from './index.ts'
 
 export const filter_modes = [`all`, `any`] as const
@@ -15,16 +17,24 @@ export const filters = $state<{
 }>({ contributors: [], contributors_mode: `any`, search: ``, tags: [], tags_mode: `any` })
 
 export const sort_options = [
+  { value: `stars_per_year`, label: `Stars / Year` },
   { value: `date`, label: `Date Created` },
   { value: `stars`, label: `GitHub Stars` },
 ] as const
 type SortBy = (typeof sort_options)[number][`value`]
 type SortOrder = `asc` | `desc`
+const default_sort: SortBy = `stars_per_year`
 
 export const sorted = $state<{ by: SortBy; order: SortOrder }>({
-  by: `stars`,
+  by: default_sort,
   order: `desc`,
 })
+
+export const sort_value = (site: Site, by: SortBy) => {
+  if (by === `stars`) return site.repo_stars ?? 0
+  if (by === `date`) return Date.parse(site.date_created)
+  return site.stars_per_year
+}
 
 // URL params mirroring filter/sort state. Multi-selects join their labels with
 // commas (?tags=a,b). No tag or contributor name contains a comma.
@@ -33,35 +43,30 @@ const join = (items: SelectOption[]) => items.map(({ label }) => label).join(`,`
 type LabelCounts = [label: string, count: number][]
 type FilterOptions = { tags: LabelCounts; contributors: LabelCounts }
 
-export function filters_to_query(url: URL): string {
-  const params = new URLSearchParams(url.searchParams)
-  // Every param we own, as key => [current value, default]. Anything sitting at
-  // its default is dropped to keep shared links short.
-  const managed: Record<string, [value: string, default_value: string]> = {
-    q: [filters.search, ``],
-    tags: [join(filters.tags), ``],
-    contributors: [join(filters.contributors), ``],
-    tags_mode: [filters.tags_mode, `any`],
-    contributors_mode: [filters.contributors_mode, `any`],
-    sort: [sorted.by, `stars`],
-    order: [sorted.order, `desc`],
-  }
-  for (const [key, [value, default_value]] of Object.entries(managed)) {
-    if (value === default_value) params.delete(key)
-    else params.set(key, value)
-  }
-
-  // commas are legal in a query string, so leave them readable
-  return params.toString().replaceAll(`%2C`, `,`)
+export const count_by = (values: string[]): LabelCounts => {
+  const counts: Record<string, number> = {}
+  for (const value of values) counts[value] = (counts[value] ?? 0) + 1
+  return Object.entries(counts)
 }
 
-// Unrecognized values fall back to the default instead of throwing so a
-// hand-edited or stale URL still renders the page.
-const parse_key = <T extends string>(
-  value: string | null,
-  allowed: readonly T[],
-  fallback: T,
-): T => (allowed.includes(value as T) ? (value as T) : fallback)
+// Tags on 3+ sites are the landing page's filter options. Detail pages link only these:
+// filters_from_query drops any other label, so a link to one would open the full list.
+export const tag_options = count_by(sites.flatMap((site) => site.tags))
+  .filter(([, count]) => count > 2)
+  .toSorted(([tag_a], [tag_b]) => tag_a.localeCompare(tag_b))
+
+// URL params mirroring filter/sort state, as [key, value, default] entries for the
+// svelte-widgets/browser URL helpers. Anything at its default is dropped from the URL
+// to keep shared links short. Reads the state, so an $effect calling it tracks it.
+export const filter_url_entries = (): UrlParamEntry[] => [
+  [`q`, filters.search],
+  [`tags`, join(filters.tags)],
+  [`contributors`, join(filters.contributors)],
+  [`tags_mode`, filters.tags_mode, `any`],
+  [`contributors_mode`, filters.contributors_mode, `any`],
+  [`sort`, sorted.by, default_sort],
+  [`order`, sorted.order, `desc`],
+]
 
 // Iterating options rather than values drops unknown labels and duplicates, so
 // the URL can only express states the UI can also produce (and round-trip).
@@ -77,13 +82,16 @@ export function filters_from_query(query: string, options: FilterOptions) {
   filters.search = params.get(`q`) ?? ``
   filters.tags = parse_labels(params.get(`tags`), options.tags)
   filters.contributors = parse_labels(params.get(`contributors`), options.contributors)
-  const mode = (key: string) => parse_key(params.get(key), filter_modes, `any`)
-  filters.tags_mode = mode(`tags_mode`)
-  filters.contributors_mode = mode(`contributors_mode`)
-  sorted.by = parse_key(
-    params.get(`sort`),
-    sort_options.map(({ value }) => value),
-    `stars`,
+  // Unrecognized values fall back to the default instead of throwing so a
+  // hand-edited or stale URL still renders the page.
+  const modes = new Set(filter_modes)
+  filters.tags_mode = string_from_param(params, `tags_mode`, `any`, modes)
+  filters.contributors_mode = string_from_param(params, `contributors_mode`, `any`, modes)
+  sorted.by = string_from_param(
+    params,
+    `sort`,
+    default_sort,
+    new Set(sort_options.map(({ value }) => value)),
   )
   // only `asc` is non-default; anything else (incl. missing/bogus) → desc
   sorted.order = params.get(`order`) === `asc` ? `asc` : `desc`

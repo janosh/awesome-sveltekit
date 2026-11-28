@@ -17,6 +17,7 @@ export interface Site {
   date_created: string
   slug: string
   repo_stars?: number
+  stars_per_year: number // set by enrich_sites
   contributors?: SiteAuthor[]
 }
 

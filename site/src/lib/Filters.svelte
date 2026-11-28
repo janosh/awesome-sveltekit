@@ -65,6 +65,9 @@
   }
   div.filters {
     margin: 2em auto;
+    /* one height for search, multiselects and sort buttons (MultiSelect's own default) */
+    --filter-height: 20.5pt;
+    --sms-min-height: var(--filter-height);
     --sms-bg: black;
     --sms-max-width: 22em;
     --sms-selected-bg: rgba(255, 255, 255, 0.15);
@@ -88,6 +91,14 @@
   }
   div.filters :global(.button-group) {
     font-weight: 500;
+    height: var(--filter-height);
+    box-sizing: border-box;
+    align-items: stretch;
+    :global(:is(.options, button)) {
+      height: 100%;
+      box-sizing: border-box;
+      padding-block: 0;
+    }
   }
   .filter-group {
     gap: 4pt;
@@ -95,7 +106,9 @@
   input[type='search'] {
     border: 1px solid #333;
     outline: none;
-    padding: 3pt 1ex;
+    height: var(--filter-height);
+    box-sizing: border-box;
+    padding: 0 1ex;
     border-radius: 3pt;
     color: inherit;
     background: black;
