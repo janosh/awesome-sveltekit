@@ -777,3 +777,12 @@
   date_created: 2026-06-07
   date_added: 2026-11-28
 
+- title: BrowserCode
+  url: https://browsercode.io
+  repo: https://github.com/leaningtech/browsercode
+  description: Browser-based IDE for fast-prototyping full-stack apps and sharing them instantly.
+    It can run Claude Code, Codex CLI and Pi entirely client-side on a WebAssembly sandbox.
+  uses: [SvelteKit, TypeScript, Tailwind, WASM]
+  tags: [dev tools, REPL, wasm, open source]
+  date_created: 2026-03-16
+  date_added: 2026-12-02
