@@ -777,3 +777,14 @@
   date_created: 2026-06-07
   date_added: 2026-11-28
 
+
+- title: Vi Studio
+  url: https://victor-folorunso.github.io/vi-studio
+  repo: https://github.com/victor-folorunso/vi-studio
+  site_src: https://github.com/victor-folorunso/vi-studio/tree/main/studio
+  description: Browser IDE for Vi, a beginner-friendly language that compiles to React Native.
+    Write an app on a desktop or phone and watch it run live in a phone preview.
+  uses: [SvelteKit, TypeScript, Monaco, Tauri, Rust, Playwright, Vitest, GitHub Pages]
+  tags: [devtools, education, programming, playground, open source]
+  date_created: 2026-12-02
+  date_added: 2026-12-04
