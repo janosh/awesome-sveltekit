@@ -45,6 +45,33 @@ barnsworthburning:
       name: Nick Trombley
       url: https://nicktrombley.design
   repo_stars: 44
+browsercode:
+  contributors:
+    - avatar: https://avatars.githubusercontent.com/u/71222210?v=4
+      company: '@leaningtech'
+      github: rijulshrestha
+      name: Rijul Shrestha
+    - avatar: https://avatars.githubusercontent.com/u/40073651?v=4
+      github: Ceriumin
+      location: Leeds
+      name: Gracjan
+      url: https://baryla.co.uk
+    - avatar: https://avatars.githubusercontent.com/u/191061?v=4
+      company: Leaning Technologies
+      github: alexp-sssup
+      location: Amsterdam, The Netherlands
+      name: Alessandro Pignotti
+      url: https://leaningtech.com
+    - avatar: https://avatars.githubusercontent.com/u/15352258?v=4
+      github: GabrielaReyna
+      name: Ana Gabriela Reyna
+    - avatar: https://avatars.githubusercontent.com/u/5889579?v=4
+      company: 'Leaning Technologies '
+      github: sderossi
+      location: Leeds, UK and Amsterdam, NL
+      name: Stefano De Rossi
+      url: https://www.leaningtech.com
+  repo_stars: 182
 chat-ui:
   contributors:
     - avatar: https://avatars.githubusercontent.com/u/25119303?v=4

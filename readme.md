@@ -576,6 +576,16 @@ Awesome examples of SvelteKit in the wild. Visit **[awesome-sveltekit.janosh.dev
 
    uses: [Vercel]
 
+1. **[BrowserCode](https://browsercode.io)**&nbsp;
+   [[code](https://github.com/leaningtech/browsercode)]&ensp;
+   <a href="https://github.com/leaningtech/browsercode">
+   <img src="https://img.shields.io/github/stars/leaningtech/browsercode?logo=github" alt="GitHub stars" valign="middle">
+   </a>
+
+   Browser-based IDE for fast-prototyping full-stack apps and sharing them instantly. It can run Claude Code, Codex CLI and Pi entirely client-side on a WebAssembly sandbox.<br>
+
+   uses: [SvelteKit], [TypeScript], [Tailwind], [WASM]
+
 1. **[Statue](https://statue.dev)**&nbsp;
    [[code](https://github.com/accretional/statue)]&ensp;
    <a href="https://github.com/accretional/statue">
