@@ -786,3 +786,14 @@
   tags: [dev tools, REPL, wasm, open source]
   date_created: 2026-03-16
   date_added: 2026-12-02
+
+- title: TrueDraft CAD
+  url: https://truedraftcad.com
+  repo: https://github.com/truedraftcad/truedraft-cad
+  description: Browser-native multi-story 2D/3D architectural floor plan CAD studio with
+    AutoCAD .DXF import/export, 2D ghost-below level alignment, stacked Three.js 3D
+    cutaways, and true-to-scale multi-sheet Blueprint PDF output.
+  uses: [SvelteKit, TypeScript, Three.js, Cloudflare, Vitest]
+  tags: [CAD, 3D, graphics, WebGL, canvas, design]
+  date_created: 2026-11-26
+  date_added: 2026-11-30

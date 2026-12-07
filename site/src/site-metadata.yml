@@ -1087,6 +1087,12 @@ trpc-sveltekit:
       twitter: icflorescu
       url: https://swapp.ro
   repo_stars: 834
+truedraft-cad:
+  contributors:
+    - avatar: https://avatars.githubusercontent.com/u/361725157?v=4
+      github: truedraftcad
+      name: truedraftcad
+  repo_stars: 6
 urara:
   contributors:
     - avatar: https://avatars.githubusercontent.com/u/50108258?v=4

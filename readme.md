@@ -666,6 +666,16 @@ Awesome examples of SvelteKit in the wild. Visit **[awesome-sveltekit.janosh.dev
 
    uses: [PicoCSS], [Pocketbase], [Vercel]
 
+1. **[TrueDraft CAD](https://truedraftcad.com)**&nbsp;
+   [[code](https://github.com/truedraftcad/truedraft-cad)]&ensp;
+   <a href="https://github.com/truedraftcad/truedraft-cad">
+   <img src="https://img.shields.io/github/stars/truedraftcad/truedraft-cad?logo=github" alt="GitHub stars" valign="middle">
+   </a>
+
+   Browser-native multi-story 2D/3D architectural floor plan CAD studio with AutoCAD .DXF import/export, 2D ghost-below level alignment, stacked Three.js 3D cutaways, and true-to-scale multi-sheet Blueprint PDF output.<br>
+
+   uses: [SvelteKit], [TypeScript], [Three.js], [Cloudflare], [Vitest]
+
 1. **[MonoMap](https://monomap.app)**&nbsp;
    [[code](https://github.com/tehnika-mk/monomap)]&ensp;
    <a href="https://github.com/tehnika-mk/monomap">

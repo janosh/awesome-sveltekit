@@ -15,6 +15,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - name: Check PR title
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.number }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git fetch -q --depth 1 origin "$BASE_SHA"
+          titles() { sed -n 's/^- title: //p' | sort; }
+          changed=$(comm -3 <(git show "$BASE_SHA:sites.yml" | titles) <(titles < sites.yml))
+          # only PRs whose sole title change is one added site are checked
+          [[ $changed == $'\t'* && $changed != *$'\n'* ]] || exit 0
+          added=${changed#$'\t'}
+          # re-runs replay the original payload, so read the current title live
+          [[ $(gh pr view "$PR" --json title -q .title) == "Add $added" ]] && exit 0
+          echo "::error::Title this PR \"Add $added\", then push a commit or close and reopen it to re-run this check."
+          exit 1
       - uses: actions/setup-node@v7
         with:
           node-version: 24
@@ -31,14 +48,14 @@ jobs:
           pnpm exec svelte-check --threshold error
         working-directory: site
       # nothing here benefits from uv's cache, and its post step fails on a cold one
-      - uses: astral-sh/setup-uv@v10.4.0
+      - uses: astral-sh/setup-uv@v10.4.1
         with:
           enable-cache: false
       # crate-ci/typos's action rejects CLI flags in its `files` input, so run the PyPI
       # build directly. The generated metadata holds GitHub profile names (Linz,
       # Automattic) that aren't typos.
       - name: Check spelling
-        run: uvx typos@1.52.2 --exclude site/src/site-metadata.yml
+        run: uvx typos@1.53.0 --exclude site/src/site-metadata.yml
 
   link-check:
     runs-on: ubuntu-latest
