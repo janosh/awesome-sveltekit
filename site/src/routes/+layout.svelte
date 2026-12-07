@@ -20,7 +20,7 @@
 
 <CommandMenu
   {actions}
-  placeholder="Go to..."
+  labels={{ search_placeholder: `Go to...` }}
   recent_actions_key="awesome-sveltekit-cmd"
 />
 
