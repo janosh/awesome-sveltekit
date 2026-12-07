@@ -788,7 +788,7 @@
   date_added: 2026-12-02
 
 - title: TrueDraft CAD
-  url: https://www.truedraftcad.com
+  url: https://truedraftcad.com
   repo: https://github.com/truedraftcad/truedraft-cad
   description: Browser-native multi-story 2D/3D architectural floor plan CAD studio with
     AutoCAD .DXF import/export, 2D ghost-below level alignment, stacked Three.js 3D
