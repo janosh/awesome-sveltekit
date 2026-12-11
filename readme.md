@@ -596,6 +596,16 @@ Awesome examples of SvelteKit in the wild. Visit **[awesome-sveltekit.janosh.dev
 
    uses: [GitHub Pages], [Cloudflare Pages], [Netlify]
 
+1. **[svelte-check-native](https://svelte-check-native.harsh.ink)**&nbsp;
+   [[code](https://github.com/harshmandan/svelte-check-native)]&ensp;
+   <a href="https://github.com/harshmandan/svelte-check-native">
+   <img src="https://img.shields.io/github/stars/harshmandan/svelte-check-native?logo=github" alt="GitHub stars" valign="middle">
+   </a>
+
+   Drop-in svelte-check replacement for Svelte and SvelteKit projects, written in Rust and powered by TypeScript 7&#39;s native compiler. Reports the same type errors and Svelte warnings with the same flags and output formats, around 10x faster. The site replays real runs of both tools side by side.<br>
+
+   uses: [SvelteKit], [TypeScript], [Rust]
+
 1. **[Svead](https://svead.pages.dev)**&nbsp;
    [[code](https://github.com/spences10/svead)]&ensp;
    <a href="https://github.com/spences10/svead">
