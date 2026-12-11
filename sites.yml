@@ -797,3 +797,16 @@
   tags: [CAD, 3D, graphics, WebGL, canvas, design]
   date_created: 2026-11-26
   date_added: 2026-11-30
+
+- title: svelte-check-native
+  url: https://svelte-check-native.harsh.ink
+  repo: https://github.com/harshmandan/svelte-check-native
+  npm: https://npmjs.com/package/svelte-check-native
+  description: Drop-in svelte-check replacement for Svelte and SvelteKit projects, written
+    in Rust and powered by TypeScript 7's native compiler. Reports the same type errors and
+    Svelte warnings with the same flags and output formats, around 10x faster. The site
+    replays real runs of both tools side by side.
+  uses: [SvelteKit, TypeScript, Rust]
+  tags: [dev tools, NPM package, open source]
+  date_created: 2026-04-16
+  date_added: 2026-12-11

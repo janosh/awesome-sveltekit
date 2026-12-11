@@ -756,6 +756,14 @@ svead:
       twitter: renovatebot
       url: https://mend.io/renovate/
   repo_stars: 116
+svelte-check-native:
+  contributors:
+    - avatar: https://avatars.githubusercontent.com/u/26344831?v=4
+      github: harshmandan
+      location: Jaipur
+      name: Harsh Mandan
+      url: https://harsh.ink
+  repo_stars: 124
 svelte-command-palette:
   contributors:
     - avatar: https://avatars.githubusercontent.com/u/30090495?v=4
