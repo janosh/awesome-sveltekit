@@ -797,3 +797,12 @@
   tags: [CAD, 3D, graphics, WebGL, canvas, design]
   date_created: 2026-11-26
   date_added: 2026-11-30
+
+- title: Feega
+  url: https://oh.feega.app
+  repo: https://github.com/andreabuttarelli/feega
+  description: Free, open-source visual editor for your codebase. Click an element in your running app, edit it like in Figma, and the change is written to your source.
+  uses: [SvelteKit, TypeScript, Tailwind]
+  tags: [dev tools, open source]
+  date_created: 2026-09-21
+  date_added: 2026-12-13
