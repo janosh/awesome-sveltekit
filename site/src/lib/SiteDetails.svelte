@@ -14,9 +14,7 @@
   let {
     site,
     ...rest
-  }: HTMLAttributes<HTMLElementTagNameMap[`section`]> & {
-    site: Site
-  } = $props()
+  }: HTMLAttributes<HTMLElementTagNameMap[`section`]> & { site: Site } = $props()
   // tags the landing page can filter by link to it, filtered by that tag
   const tag_counts = new Map(tag_options)
   let { title, url, tags, uses, contributors, date_created, repo_stars, repo, npm } =
@@ -80,8 +78,7 @@
           this={repo ? `a` : `span`}
           href={repo}
           title="{days_since_created} days ago"
-          {@attach tooltip()}
-        >
+          {@attach tooltip()}>
           {date_created}
         </svelte:element>
       </dd>
@@ -90,7 +87,7 @@
       <dt><Icon icon={Tag} />Tags</dt>
       <dd class="chips">
         {#each tags as tag (tag)}
-          {@const count = tag_counts.get(tag)}
+          {const count = $derived(tag_counts.get(tag))}
           {#if count}
             <a
               href={url_with_params([[`tags`, tag]], {
@@ -99,8 +96,9 @@
                 hash: ``,
               })}
               title="All {count} sites tagged {tag}"
-              {@attach tooltip()}>{tag}</a
-            >
+              {@attach tooltip()}>
+              {tag}
+            </a>
           {:else}
             <span>{tag}</span>
           {/if}

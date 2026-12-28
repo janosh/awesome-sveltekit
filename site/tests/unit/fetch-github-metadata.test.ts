@@ -13,13 +13,13 @@ afterEach(() => {
 it(`isolates a failing site, keeps its old entry, writes the rest and still fails`, async () => {
   const repo_sites = load_sites().filter(({ repo }) => repo)
   const [broken, other] = repo_sites
+  if (!broken || !other) throw new Error(`Expected two sites with a repo`)
   const broken_handle = repo_handle(broken.repo ?? ``)
   vi.stubEnv(`GH_TOKEN`, `test-token`)
   vi.stubGlobal(
     `fetch`,
     vi.fn(async (url: string) => {
-      const json = (body: unknown, status = 200) =>
-        new Response(JSON.stringify(body), { status })
+      const json = (body: unknown, status = 200) => Response.json(body, { status })
       if (url.endsWith(`${broken_handle}/contributors`)) return json({}, 404)
       if (url.endsWith(`/contributors`)) {
         return json([
@@ -39,7 +39,8 @@ it(`isolates a failing site, keeps its old entry, writes the rest and still fail
   await expect(fetch_github_metadata({ action: `update-existing` })).rejects.toThrow(
     `GitHub fetch failed for: ${broken.title}`,
   )
-  const written = parse_yaml(write.mock.calls[0][1] as string) as Record<string, unknown>
+  const [, yaml] = write.mock.lastCall ?? []
+  const written = parse_yaml(yaml as string) as Record<string, unknown>
   expect(written[other.slug]).toEqual({
     repo_stars: 42,
     contributors: [{ avatar: `a`, github: `x`, name: `x` }],

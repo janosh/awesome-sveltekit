@@ -179,7 +179,7 @@
   date_added: 2022-05-19
 
 - title: MatterViz
-  url: https://matterviz.janosh.dev
+  url: https://matterviz.org
   repo: https://github.com/janosh/matterviz
   npm: https://npmjs.com/package/matterviz
   description: "Interactive visualizations for materials science: periodic tables, 3d crystal

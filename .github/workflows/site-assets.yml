@@ -29,11 +29,11 @@ jobs:
           node-version: 24
 
       - name: Install deps
-        run: corepack enable && pnpm install --allow-build '!puppeteer'
+        run: corepack enable && pnpm install
         working-directory: site
 
-      - name: Install Puppeteer Chrome
-        run: node_modules/.bin/puppeteer browsers install chrome
+      - name: Install Chromium
+        run: pnpm exec playwright install --with-deps --only-shell chromium
         working-directory: site
 
       - name: Run generated site tasks

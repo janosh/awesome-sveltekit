@@ -19,14 +19,15 @@
   function handle_keyup(event: KeyboardEvent) {
     if (sites.length === 0 || is_editable_event_target(event.target)) return
     if (event.key === `Escape`) active_slug = undefined
-    if (event.key === `Enter` && active_idx >= 0) {
-      goto(resolve(`/[slug]`, { slug: sites[active_idx].slug }))
+    const active_site = sites[active_idx]
+    if (event.key === `Enter` && active_site) {
+      goto(resolve(`/[slug]`, { slug: active_site.slug }))
     }
     const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key]
     // from no highlight (-1), → starts at the first card and ← at the last
     const from = active_idx < 0 && step === -1 ? 0 : active_idx
     if (step !== undefined) {
-      active_slug = sites[(from + step + sites.length) % sites.length].slug
+      active_slug = sites[(from + step + sites.length) % sites.length]?.slug
     }
     // scrollIntoViewIfNeeded is non-standard (WebKit/Blink only), missing from lib.dom
     const active = document.querySelector<
@@ -40,15 +41,13 @@
 
 <ol
   {@attach highlight_matches({ query: filters.search, css_class: `highlight-match` })}
-  {...rest}
->
+  {...rest}>
   {#each sites as site, idx (site.slug)}
     <li
       animate:flip={{ duration: 400 }}
       in:fade={{ delay: 100 }}
       out:fade={{ delay: 100 }}
-      class:active={idx === active_idx}
-    >
+      class={{ active: idx === active_idx }}>
       <SitePreview {site} idx={idx + 1} tags />
     </li>
   {/each}

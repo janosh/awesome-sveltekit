@@ -16,7 +16,7 @@ test(`filters and sorts the site list, mirroring state in URL params`, async ({
     page
       .locator(`ol > li div.flex > small`)
       .evaluateAll((nodes) =>
-        nodes.map((node) => Number(node.textContent?.replaceAll(/\D/gu, ``))),
+        nodes.map((node) => Number(node.textContent.replaceAll(/\D/gu, ``))),
       )
 
   expect(await cards.count()).toBeGreaterThan(0)
@@ -276,9 +276,7 @@ test(`shared tags link to the landing page filtered by that tag`, async ({ page 
 })
 
 test(`shows 404 page for invalid slugs`, async ({ page }) => {
-  const response = await page.goto(`/not-a-real-site`, {
-    waitUntil: `networkidle`,
-  })
+  const response = await page.goto(`/not-a-real-site`, { waitUntil: `networkidle` })
 
   expect(response?.status()).toBe(404)
   await expect(page.getByText(`Page 'not-a-real-site' not found`)).toBeVisible()

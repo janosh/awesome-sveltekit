@@ -516,7 +516,7 @@ Awesome examples of SvelteKit in the wild. Visit **[awesome-sveltekit.janosh.dev
 
    uses: [Vitest], [Playwright], [TypeScript], [PNPM], [pre-commit], [rehype], [jsdom], [GitHub Pages], [mdsvexamples]
 
-1. **[MatterViz](https://matterviz.janosh.dev)**&nbsp;
+1. **[MatterViz](https://matterviz.org)**&nbsp;
    [[code](https://github.com/janosh/matterviz)]&ensp;
    <a href="https://github.com/janosh/matterviz">
    <img src="https://img.shields.io/github/stars/janosh/matterviz?logo=github" alt="GitHub stars" valign="middle">
