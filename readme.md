@@ -566,6 +566,16 @@ Awesome examples of SvelteKit in the wild. Visit **[awesome-sveltekit.janosh.dev
 
    uses: [TypeScript], [Playwright], [PostCSS], [Tailwind], [Release It], [Vercel]
 
+1. **[Feega](https://feega.app)**&nbsp;
+   [[code](https://github.com/andreabuttarelli/feega)]&ensp;
+   <a href="https://github.com/andreabuttarelli/feega">
+   <img src="https://img.shields.io/github/stars/andreabuttarelli/feega?logo=github" alt="GitHub stars" valign="middle">
+   </a>
+
+   Free, open-source visual editor for your codebase. Click an element in your running app, edit it like in Figma, and the change is written to your source.<br>
+
+   uses: [SvelteKit], [TypeScript], [Tailwind]
+
 1. **[Hexapipes](https://hexapipes.vercel.app)**&nbsp;
    [[code](https://github.com/gereleth/hexapipes)]&ensp;
    <a href="https://github.com/gereleth/hexapipes">
