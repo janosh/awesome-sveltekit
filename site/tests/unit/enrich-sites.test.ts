@@ -46,7 +46,7 @@ it.each([
       { 'example-site': { repo_stars: 12 } },
       now,
     )
-    expect(enriched).toEqual([
+    expect(enriched).toStrictEqual([
       {
         ...raw_site,
         slug: `example-site`,
