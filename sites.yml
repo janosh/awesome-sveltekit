@@ -788,6 +788,7 @@
 - title: svelte-check-native
   url: https://svelte-check-native.harsh.ink
   repo: https://github.com/harshmandan/svelte-check-native
+  site_src: https://github.com/harshmandan/svelte-check-native/tree/main/website
   npm: https://npmjs.com/package/svelte-check-native
   description: Drop-in svelte-check replacement for Svelte and SvelteKit projects, written
     in Rust and powered by TypeScript 7's native compiler. Reports the same type errors and

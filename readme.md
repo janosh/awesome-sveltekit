@@ -597,7 +597,7 @@ Awesome examples of SvelteKit in the wild. Visit **[awesome-sveltekit.janosh.dev
    uses: [GitHub Pages], [Cloudflare Pages], [Netlify]
 
 1. **[svelte-check-native](https://svelte-check-native.harsh.ink)**&nbsp;
-   [[code](https://github.com/harshmandan/svelte-check-native)]&ensp;
+   [[code](https://github.com/harshmandan/svelte-check-native/tree/main/website)]&ensp;
    <a href="https://github.com/harshmandan/svelte-check-native">
    <img src="https://img.shields.io/github/stars/harshmandan/svelte-check-native?logo=github" alt="GitHub stars" valign="middle">
    </a>
