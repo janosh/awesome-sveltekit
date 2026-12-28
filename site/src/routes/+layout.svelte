@@ -21,8 +21,7 @@
 <CommandMenu
   {actions}
   labels={{ search_placeholder: `Go to...` }}
-  recent_actions_key="awesome-sveltekit-cmd"
-/>
+  recent_actions_key="awesome-sveltekit-cmd" />
 
 <svelte:window bind:innerWidth={inner_width} />
 

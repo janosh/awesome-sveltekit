@@ -14,11 +14,17 @@
     <img src="{avatar}&size=100" alt={name} />
   {/if}
   {name}
-  {#if twitter}<a href="https://twitter.com/{twitter.replace(/^@/, ``)}"
-      ><Icon icon={Twitter} /></a
-    >{/if}
-  {#if github}<a href="https://github.com/{github}"><Icon icon={GitHub} /></a>{/if}
-  {#if url}<a href={url}><Icon icon={ExternalLink} /></a>{/if}
+  {#if twitter}
+    <a href="https://twitter.com/{twitter.replace(/^@/, ``)}">
+      <Icon icon={Twitter} />
+    </a>
+  {/if}
+  {#if github}
+    <a href="https://github.com/{github}"><Icon icon={GitHub} /></a>
+  {/if}
+  {#if url}
+    <a href={url}><Icon icon={ExternalLink} /></a>
+  {/if}
 </span>
 
 <style>

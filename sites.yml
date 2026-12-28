@@ -179,7 +179,7 @@
   date_added: 2022-05-19
 
 - title: MatterViz
-  url: https://matterviz.janosh.dev
+  url: https://matterviz.org
   repo: https://github.com/janosh/matterviz
   npm: https://npmjs.com/package/matterviz
   description: "Interactive visualizations for materials science: periodic tables, 3d crystal
@@ -670,19 +670,6 @@
   date_created: 2022-01-31
   date_added: 2026-10-30
 
-- title: Harper
-  url: https://writewithharper.com
-  repo: https://github.com/Automattic/harper
-  site_src: https://github.com/Automattic/harper/tree/master/packages/web
-  npm: https://npmjs.com/package/harper.js
-  description: Offline, privacy-first grammar checker for the web, editors and browsers.
-    Its Rust core compiles to WebAssembly, so the site's live editor checks text without
-    sending it anywhere.
-  uses: [Rust, WASM, TypeScript, Tailwind, Drizzle, Chart.js]
-  tags: [writing, grammar, wasm, privacy, monorepo, NPM package]
-  date_created: 2023-10-22
-  date_added: 2026-10-30
-
 - title: Kagi Kite
   url: https://news.kagi.com
   repo: https://github.com/kagisearch/kite-public
@@ -810,3 +797,12 @@
   tags: [dev tools, NPM package, open source]
   date_created: 2026-04-16
   date_added: 2026-12-11
+
+- title: Feega
+  url: https://feega.app
+  repo: https://github.com/andreabuttarelli/feega
+  description: Free, open-source visual editor for your codebase. Click an element in your running app, edit it like in Figma, and the change is written to your source.
+  uses: [SvelteKit, TypeScript, Tailwind]
+  tags: [dev tools, open source]
+  date_created: 2026-09-21
+  date_added: 2026-12-13

@@ -22,14 +22,12 @@
       options={tags.map(([label, count]) => ({ label, count }))}
       placeholder="Filter by tag..."
       bind:value={filters.tags}
-      {option}
-    />
+      {option} />
     {#if filters.tags.length > 1}
       <ButtonGroup
         bind:value={filters.tags_mode}
         options={filter_modes}
-        label="Tag match mode"
-      />
+        label="Tag match mode" />
     {/if}
   </div>
   <div class="filter-group">
@@ -37,22 +35,19 @@
       options={contributors.map(([label, count]) => ({ label, count }))}
       placeholder="Filter by contributor..."
       bind:value={filters.contributors}
-      {option}
-    />
+      {option} />
     {#if filters.contributors.length > 1}
       <ButtonGroup
         bind:value={filters.contributors_mode}
         options={filter_modes}
-        label="Contributor match mode"
-      />
+        label="Contributor match mode" />
     {/if}
   </div>
   <ButtonGroup
     bind:value={sorted.by}
     bind:sort_order={sorted.order}
     options={sort_options}
-    label="Sort by"
-  />
+    label="Sort by" />
 </div>
 
 <style>

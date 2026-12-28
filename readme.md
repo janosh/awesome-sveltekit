@@ -66,16 +66,6 @@ Awesome examples of SvelteKit in the wild. Visit **[awesome-sveltekit.janosh.dev
 
    uses: [TypeScript], [Tailwind], [cssnano], [Cypress], [PostCSS], [svelte-highlight], [svelte-markdown]
 
-1. **[Harper](https://writewithharper.com)**&nbsp;
-   [[code](https://github.com/Automattic/harper/tree/master/packages/web)]&ensp;
-   <a href="https://github.com/Automattic/harper">
-   <img src="https://img.shields.io/github/stars/Automattic/harper?logo=github" alt="GitHub stars" valign="middle">
-   </a>
-
-   Offline, privacy-first grammar checker for the web, editors and browsers. Its Rust core compiles to WebAssembly, so the site&#39;s live editor checks text without sending it anywhere.<br>
-
-   uses: [Rust], [WASM], [TypeScript], [Tailwind], [Drizzle], [Chart.js]
-
 1. **[WebVM](https://webvm.io)**&nbsp;
    [[code](https://github.com/leaningtech/webvm)]&ensp;
    <a href="https://github.com/leaningtech/webvm">
@@ -516,7 +506,7 @@ Awesome examples of SvelteKit in the wild. Visit **[awesome-sveltekit.janosh.dev
 
    uses: [Vitest], [Playwright], [TypeScript], [PNPM], [pre-commit], [rehype], [jsdom], [GitHub Pages], [mdsvexamples]
 
-1. **[MatterViz](https://matterviz.janosh.dev)**&nbsp;
+1. **[MatterViz](https://matterviz.org)**&nbsp;
    [[code](https://github.com/janosh/matterviz)]&ensp;
    <a href="https://github.com/janosh/matterviz">
    <img src="https://img.shields.io/github/stars/janosh/matterviz?logo=github" alt="GitHub stars" valign="middle">
@@ -565,6 +555,16 @@ Awesome examples of SvelteKit in the wild. Visit **[awesome-sveltekit.janosh.dev
    Dead simple command palette with fuzzy search.<br>
 
    uses: [TypeScript], [Playwright], [PostCSS], [Tailwind], [Release It], [Vercel]
+
+1. **[Feega](https://feega.app)**&nbsp;
+   [[code](https://github.com/andreabuttarelli/feega)]&ensp;
+   <a href="https://github.com/andreabuttarelli/feega">
+   <img src="https://img.shields.io/github/stars/andreabuttarelli/feega?logo=github" alt="GitHub stars" valign="middle">
+   </a>
+
+   Free, open-source visual editor for your codebase. Click an element in your running app, edit it like in Figma, and the change is written to your source.<br>
+
+   uses: [SvelteKit], [TypeScript], [Tailwind]
 
 1. **[Hexapipes](https://hexapipes.vercel.app)**&nbsp;
    [[code](https://github.com/gereleth/hexapipes)]&ensp;

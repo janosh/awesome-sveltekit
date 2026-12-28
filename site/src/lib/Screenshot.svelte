@@ -18,8 +18,7 @@
   alt="Screenshot of {site.title}"
   width="800"
   height="600"
-  {...rest}
-/>
+  {...rest} />
 
 <style>
   img {

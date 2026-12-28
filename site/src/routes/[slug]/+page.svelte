@@ -20,7 +20,7 @@
     if (step === undefined || sites.length < 2) return
     const idx = sites.findIndex((site) => site.slug === slug)
     const target = sites[(idx + step + sites.length) % sites.length]
-    goto(resolve(`/[slug]`, { slug: target.slug }))
+    if (target) goto(resolve(`/[slug]`, { slug: target.slug }))
   }
 </script>
 
@@ -46,8 +46,7 @@
 <PrevNext
   items={data.sites.map((site) => ({ href: site.slug, label: site.title, site }))}
   current={data.slug}
-  style="max-width: var(--main-max-width)"
->
+  style="max-width: var(--main-max-width)">
   {#snippet children({ item, kind })}
     <div style="max-width: 250px">
       <h3 style:text-align={kind === `next` ? `right` : `left`}>
@@ -67,9 +66,7 @@
     PRs welcome!
   </a>
   <p>
-    <small>
-      Use arrow keys &thinsp;&larr; &rarr;&thinsp; to navigate between sites.
-    </small>
+    <small>Use arrow keys &thinsp;&larr; &rarr;&thinsp; to navigate between sites.</small>
   </p>
 </footer>
 

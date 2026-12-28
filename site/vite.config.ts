@@ -9,9 +9,14 @@ import { defineConfig, lazyPlugins } from 'vite-plus'
 import { enrich_sites, load_metadata } from './src/tasks/enrich-sites.ts'
 import type { Site } from './src/lib/index.ts'
 
+// Linting rejects tsconfig.json's contentMappers without this. It reaches only the pre-commit
+// hook's commands: elsewhere run `pnpm check`, which sets it itself. Remove both once
+// https://github.com/oxc-project/oxc/pull/31011 ships in vite-plus.
+process.env.TSRS_LINT_RUN_EXTERNAL_CODE = `1`
+
 // Refresh generated assets (GitHub metadata, readme, screenshots) on dev server
 // start. Spawns the task CLI as a child process rather than importing it so
-// puppeteer/sharp stay out of the esbuild-bundled vite config and dev + CI run
+// playwright/sharp stay out of the esbuild-bundled vite config and dev + CI run
 // the identical entrypoint. Opt out with AUTO_SITE_TASKS=0. Skipped under vitest, whose
 // server would otherwise fetch metadata and rewrite generated files mid-test.
 // Without GH_TOKEN, --lenient skips the GitHub metadata fetch and the homepage's
@@ -35,8 +40,17 @@ export const run_site_tasks = (env: Record<string, string>): Plugin => ({
   },
 })
 
+const config = make_config({
+  lint: {
+    rules: {
+      // dead branches, reliable only with tsconfig's noUncheckedIndexedAccess
+      'typescript/no-unnecessary-condition': `error`,
+    },
+  },
+})
+
 export default defineConfig(({ mode }) => ({
-  ...make_config(),
+  ...config,
   plugins: lazyPlugins(() => [
     run_site_tasks(loadEnv(mode, process.cwd(), ``)),
     sveltekit({ adapter: adapter() }),

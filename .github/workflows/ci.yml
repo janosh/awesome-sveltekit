@@ -36,19 +36,16 @@ jobs:
         with:
           node-version: 24
       - name: Install deps
-        # puppeteer's postinstall downloads Chrome, which only site-assets.yml needs (and
-        # installs itself); pnpm fails CI installs on unapproved build scripts, so deny it
-        run: &pnpm-install corepack enable && pnpm install --allow-build '!puppeteer'
+        run: &pnpm-install corepack enable && pnpm install
         working-directory: site
       # the pre-commit hook only checks staged files, so check everything here
       - name: Format, lint and type-check
         run: |
           pnpm exec svelte-kit sync # generates node_modules/$app/tsconfig.json which tsconfig.json extends
-          pnpm exec vp check
-          pnpm exec svelte-check --threshold error
+          pnpm check
         working-directory: site
       # nothing here benefits from uv's cache, and its post step fails on a cold one
-      - uses: astral-sh/setup-uv@v10.4.1
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
           enable-cache: false
       # crate-ci/typos's action rejects CLI flags in its `files` input, so run the PyPI

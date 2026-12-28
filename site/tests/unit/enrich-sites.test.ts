@@ -89,9 +89,11 @@ it.each([
 it(`decodes the entities marked escapes in the plain-text description`, () => {
   const description = `Sweet & *Vercel's* <3  \nnext<br>line`
   const [site] = enrich_sites([{ ...raw_site, description }], {})
-  expect(site.description).toBe(`Sweet &amp; <em>Vercel&#39;s</em> &lt;3<br>next<br>line`)
+  expect(site?.description).toBe(
+    `Sweet &amp; <em>Vercel&#39;s</em> &lt;3<br>next<br>line`,
+  )
   // line breaks become spaces instead of gluing words together
-  expect(site.description_text).toBe(`Sweet & Vercel's <3 next line`)
+  expect(site?.description_text).toBe(`Sweet & Vercel's <3 next line`)
 })
 
 it.each([
@@ -108,18 +110,18 @@ it(`bakes stars_per_year from fetched stars, 0 without a repo`, () => {
     { 'example-site': { repo_stars: 1000 } },
     now,
   )
-  expect(with_stars.stars_per_year).toBeCloseTo(
+  expect(with_stars?.stars_per_year).toBeCloseTo(
     stars_per_year(1000, raw_site.date_created, now),
     9,
   )
-  expect(with_stars.stars_per_year).toBeGreaterThan(0)
-  expect(no_repo.stars_per_year).toBe(0)
+  expect(with_stars?.stars_per_year).toBeGreaterThan(0)
+  expect(no_repo?.stars_per_year).toBe(0)
 })
 
 it(`measures age to the latest date_added, not the clock`, () => {
   const later = { ...raw_site, title: `Later`, date_added: `2025-06-01` }
   const [site] = enrich_sites([raw_site, later], { 'example-site': { repo_stars: 1000 } })
-  expect(site.stars_per_year).toBe(
+  expect(site?.stars_per_year).toBe(
     stars_per_year(1000, raw_site.date_created, Date.parse(`2025-06-01`)),
   )
 })
