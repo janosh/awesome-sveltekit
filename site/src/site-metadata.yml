@@ -331,33 +331,6 @@ gpx.studio:
       location: Belgium
       name: vcoppe
   repo_stars: 1273
-harper:
-  contributors:
-    - avatar: https://avatars.githubusercontent.com/u/17440968?v=4
-      company: '@Automattic'
-      github: elijah-potter
-      location: Golden, Colorado
-      name: Elijah Potter
-      url: https://elijahpotter.dev
-    - avatar: https://avatars.githubusercontent.com/u/533619?v=4
-      github: hippietrail
-      location: Hat Yai, Thailand
-      name: Andrew Dunbar
-    - avatar: https://avatars.githubusercontent.com/u/9543284?v=4
-      company: '@Credera'
-      github: grantlemons
-      location: Dallas, TX
-      name: Grant Lemons
-      url: https://grantlemons.com
-    - avatar: https://avatars.githubusercontent.com/u/65783406?v=4
-      github: mcecode
-      name: Matthew Espino
-      url: https://mce.codes
-    - avatar: https://avatars.githubusercontent.com/u/200443667?v=4
-      github: 86xsk
-      location: Canada
-      name: Steve Kurch
-  repo_stars: 18015
 hexapipes:
   contributors:
     - avatar: https://avatars.githubusercontent.com/u/6080076?v=4

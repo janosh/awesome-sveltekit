@@ -66,16 +66,6 @@ Awesome examples of SvelteKit in the wild. Visit **[awesome-sveltekit.janosh.dev
 
    uses: [TypeScript], [Tailwind], [cssnano], [Cypress], [PostCSS], [svelte-highlight], [svelte-markdown]
 
-1. **[Harper](https://writewithharper.com)**&nbsp;
-   [[code](https://github.com/Automattic/harper/tree/master/packages/web)]&ensp;
-   <a href="https://github.com/Automattic/harper">
-   <img src="https://img.shields.io/github/stars/Automattic/harper?logo=github" alt="GitHub stars" valign="middle">
-   </a>
-
-   Offline, privacy-first grammar checker for the web, editors and browsers. Its Rust core compiles to WebAssembly, so the site&#39;s live editor checks text without sending it anywhere.<br>
-
-   uses: [Rust], [WASM], [TypeScript], [Tailwind], [Drizzle], [Chart.js]
-
 1. **[WebVM](https://webvm.io)**&nbsp;
    [[code](https://github.com/leaningtech/webvm)]&ensp;
    <a href="https://github.com/leaningtech/webvm">
