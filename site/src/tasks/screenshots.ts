@@ -4,14 +4,14 @@
 import fs from 'node:fs'
 import { performance } from 'node:perf_hooks'
 import { setTimeout as sleep } from 'node:timers/promises'
-import { launch, type Page } from 'puppeteer'
+import { chromium, type Page } from '@playwright/test'
 import sharp from 'sharp'
 import type { Action } from './index.ts'
 import { load_sites } from './enrich-sites.ts'
 
 async function goto_site(page: Page, url: string): Promise<void> {
   try {
-    await page.goto(url, { timeout: 5000, waitUntil: `networkidle2` })
+    await page.goto(url, { timeout: 5000, waitUntil: `networkidle` })
   } catch (error) {
     if (!(error instanceof Error) || error.name !== `TimeoutError`) {
       throw error // Rethrow if not a TimeoutError
@@ -32,10 +32,8 @@ export async function make_screenshots(
     site_a.title.localeCompare(site_b.title),
   )
 
-  const browser = await launch({
-    args: process.env.CI ? [`--no-sandbox`, `--disable-setuid-sandbox`] : [],
-  })
-  const page = await browser.newPage()
+  const browser = await chromium.launch()
+  const page = await browser.newPage({ viewport: { height: 900, width: 1200 } })
 
   fs.mkdirSync(screenshot_dir, { recursive: true })
 
@@ -70,12 +68,9 @@ export async function make_screenshots(
 
     // Wait for sites with on-load animations to settle
     await sleep(2000)
-    await page.setViewport({ height: 900, width: 1200 })
-    const hires = await page.screenshot()
-    await page.setViewport({ deviceScaleFactor: 0.5, height: 900, width: 1200 })
-    const lores = await page.screenshot()
-    await sharp(hires).toFile(img_path)
-    await sharp(lores).toFile(`${screenshot_dir}/${slug}.small.avif`)
+    const image = sharp(await page.screenshot())
+    await image.toFile(img_path)
+    await image.resize(600).toFile(`${screenshot_dir}/${slug}.small.avif`)
 
     if (img_exists) counts.updated++
     else counts.created++

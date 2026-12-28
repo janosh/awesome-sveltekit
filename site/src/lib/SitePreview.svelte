@@ -22,9 +22,7 @@
   <Screenshot {site} resolution=".small" style="cursor: pointer" />
 </a>
 <div class="flex">
-  <span>
-    {idx > 0 ? `${idx}. ` : ``}<a href={site.url}>{site.title}</a>
-  </span>
+  <span>{idx > 0 ? `${idx}. ` : ``}<a href={site.url}>{site.title}</a></span>
   {#if site.repo_stars}
     <small class="flex">
       <Icon icon={Star} />
@@ -36,7 +34,8 @@
   <p class="tags flex">
     <Icon icon={Tag} />
     {#each site.tags as tag (tag)}
-      <small class:active={filters.tags.some((filter_tag) => filter_tag.label === tag)}>
+      <small
+        class={{ active: filters.tags.some((filter_tag) => filter_tag.label === tag) }}>
         {tag}
       </small>
     {/each}

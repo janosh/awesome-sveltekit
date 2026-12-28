@@ -95,8 +95,7 @@
     <img
       src="awesome-sveltekit-banner.svg"
       alt="Awesome SvelteKit"
-      style="max-height: 120px"
-    />
+      style="max-height: 120px" />
     <br />
     {sites.length} Awesome Examples of SvelteKit in the Wild
   </h1>
@@ -130,8 +129,8 @@
   Want to add an <em>open source</em> project to <Icon icon={Sunglasses} /> this list?
   <a href="{repository}/edit/main/sites.yml">
     <Icon icon={PullRequest} />
-    PRs welcome</a
-  >! This collection is meant as a learning resource for Svelte devs. While a site with
+    PRs welcome
+  </a>! This collection is meant as a learning resource for Svelte devs. While a site with
   private code can give inspiration, there's little educational value if you can't inspect
   how it was made.
 </p>

@@ -26,7 +26,7 @@ const html_to_text = (html: string) =>
   html
     .replaceAll(/<br\s*\/?>/gu, ` `)
     .replaceAll(/<[^>]+>/gu, ``)
-    .replaceAll(/&(?:amp|lt|gt|quot|#39);/gu, (ent) => entities[ent])
+    .replaceAll(/&(?:amp|lt|gt|quot|#39);/gu, (ent) => entities[ent] ?? ent)
 
 const title_to_slug = (title: string): string => title.toLowerCase().replaceAll(` `, `-`)
 
