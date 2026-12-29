@@ -136,16 +136,6 @@ Awesome examples of SvelteKit in the wild. Visit **[awesome-sveltekit.janosh.dev
 
    uses: [TypeScript], [Tailwind], [shadcn-svelte], [Shiki]
 
-1. **[Skeleton](https://skeleton.dev)**&nbsp;
-   [[code](https://github.com/skeletonlabs/skeleton)]&ensp;
-   <a href="https://github.com/skeletonlabs/skeleton">
-   <img src="https://img.shields.io/github/stars/skeletonlabs/skeleton?logo=github" alt="GitHub stars" valign="middle">
-   </a>
-
-   A fully featured web UI toolkit for Svelte + Tailwind. Supports SvelteKit, Vite, and Astro.<br>
-
-   uses: [Vitest], [PostCSS], [highlight.js], [Tailwind], [TypeScript], [jsdom]
-
 1. **[Ghostty Config](https://ghostty.zerebos.com)**&nbsp;
    [[code](https://github.com/zerebos/ghostty-config)]&ensp;
    <a href="https://github.com/zerebos/ghostty-config">
@@ -205,16 +195,6 @@ Awesome examples of SvelteKit in the wild. Visit **[awesome-sveltekit.janosh.dev
    Svelte Material UI Components.<br>
 
    uses: [MDsveX], [TypeScript], [highlight.js], [remark], [Sass]
-
-1. **[Threlte](https://threlte.xyz)**&nbsp;
-   [[code](https://github.com/threlte/threlte/blob/-/apps/docs)]&ensp;
-   <a href="https://github.com/threlte/threlte">
-   <img src="https://img.shields.io/github/stars/threlte/threlte?logo=github" alt="GitHub stars" valign="middle">
-   </a>
-
-   Threlte is a component library for Svelte to build and render three.js scenes declaratively and state-driven in Svelte apps.<br>
-
-   uses: [TypeScript], [Three.js], [Tailwind], [PostCSS], [Algolia], [Iconify]
 
 1. **[Component Party](https://component-party.dev)**&nbsp;
    [[code](https://github.com/matschik/component-party.dev)]&ensp;
@@ -365,16 +345,6 @@ Awesome examples of SvelteKit in the wild. Visit **[awesome-sveltekit.janosh.dev
    Useful svelte stuff to put in your projects.<br>
 
    uses: [Changesets], [MDsveX], [PostCSS], [PNPM], [Turbo]
-
-1. **[Houdini GraphQL](https://houdinigraphql.com)**&nbsp;
-   [[code](https://github.com/HoudiniGraphQL/houdini)]&ensp;
-   <a href="https://github.com/HoudiniGraphQL/houdini">
-   <img src="https://img.shields.io/github/stars/HoudiniGraphQL/houdini?logo=github" alt="GitHub stars" valign="middle">
-   </a>
-
-   Documentation site for Houdini.<br>
-
-   uses: [Astro], [PNPM], [TypeScript], [Tailwind]
 
 1. **[OpenPost](https://openpo.st)**&nbsp;
    [[code](https://github.com/getopenpost/openpost/tree/main/apps/web)]&ensp;

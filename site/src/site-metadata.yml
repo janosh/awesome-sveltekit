@@ -338,36 +338,6 @@ hexapipes:
       name: Daria Vasyukova
       twitter: gereleth
   repo_stars: 220
-houdini-graphql:
-  contributors:
-    - avatar: https://avatars.githubusercontent.com/u/916317?v=4
-      github: AlecAivazis
-      name: Alec Aivazis
-      url: https://alec.aivazis.com
-    - avatar: https://avatars.githubusercontent.com/u/5312607?v=4
-      company: Dynamic Process
-      github: jycouet
-      location: Vienna, Austria
-      name: jyc.dev
-      url: https://jyc.dev
-    - avatar: https://avatars.githubusercontent.com/u/10342829?v=4
-      company: '@Edu-Tech-Group '
-      github: SeppahBaws
-      location: Belgium
-      name: Seppe Dekeyser
-      url: https://seppedekeyser.be
-    - avatar: https://avatars.githubusercontent.com/u/9959940?v=4
-      github: fehnomenal
-      location: Munich
-      name: Andreas Fehn
-      url: https://fehn.systems
-    - avatar: https://avatars.githubusercontent.com/u/7977737?v=4
-      company: Self Employed
-      github: siddarthvader
-      location: India
-      name: Siddharth
-      url: https://siddharthjain.in/
-  repo_stars: 983
 immich:
   contributors:
     - avatar: https://avatars.githubusercontent.com/u/27055614?v=4
@@ -672,32 +642,6 @@ significa.co:
       twitter: tofran_
       url: https://tofran.com
   repo_stars: 318
-skeleton:
-  contributors:
-    - avatar: https://avatars.githubusercontent.com/u/1509726?v=4
-      company: Skeleton Labs
-      github: endigo9740
-      location: Dallas, Texas
-      name: Chris Simmons
-      url: https://endigodesign.com
-    - avatar: https://avatars.githubusercontent.com/u/63101006?v=4
-      github: Hugos68
-      location: Netherlands
-      name: Hugo Korte
-      twitter: hugokorte_
-      url: https://hugokorte.vercel.app/
-    - avatar: https://avatars.githubusercontent.com/u/52020637?v=4
-      github: niktek
-      location: Sydney
-      name: niktek
-    - avatar: https://avatars.githubusercontent.com/u/31664583?v=4
-      github: AdrianGonz97
-      name: CokaKoala
-    - avatar: https://avatars.githubusercontent.com/u/52718757?v=4
-      github: thomasbjespersen
-      location: Fort Collins, CO
-      name: Thomas Bunk Jespersen
-  repo_stars: 6092
 statue:
   contributors:
     - avatar: https://avatars.githubusercontent.com/u/62581780?v=4
@@ -1039,36 +983,6 @@ the-pudding:
       github: matthewfdaniels
       name: matthewfdaniels
   repo_stars: 94
-threlte:
-  contributors:
-    - avatar: https://avatars.githubusercontent.com/u/46897060?v=4
-      github: grischaerbe
-      location: Karlsruhe, Germany
-      name: Grischa Erbe
-      twitter: le_grisch
-      url: https://legrisch.com
-    - avatar: https://avatars.githubusercontent.com/u/3834780?v=4
-      company: '@viamrobotics'
-      github: michealparks
-      location: New York City
-      name: Micheal Parks
-      url: https://parks.lol
-    - avatar: https://avatars.githubusercontent.com/u/5512440?v=4
-      github: DefinitelyMaybe
-      location: earth
-      name: DefinitelyMaybe
-      twitter: 0Rawr
-      url: https://definitelymaybe.github.io/
-    - avatar: https://avatars.githubusercontent.com/u/16182568?v=4
-      github: let-josh
-      location: kansas
-      name: Josh Oertel
-      url: https://josho.dev
-    - avatar: https://avatars.githubusercontent.com/u/16734228?v=4
-      github: jerzakm
-      location: Warsaw
-      name: Marcin Jerzak
-  repo_stars: 3367
 trpc-sveltekit:
   contributors:
     - avatar: https://avatars.githubusercontent.com/u/581999?v=4

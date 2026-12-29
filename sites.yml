@@ -73,7 +73,7 @@
   repo: https://github.com/files-community/website
   description: 3rd Party File Manager for Windows.
   uses: [PNPM, TypeScript, SCSS, Vercel]
-  tags: [education, coding challenges, JavaScript]
+  tags: [file manager, Windows, desktop app, open source]
   date_created: 2021-05-20
   date_added: 2021-10-11
 
@@ -120,15 +120,6 @@
   tags: [demo, performance, benchmark]
   date_created: 2017-04-20
   date_added: 2022-02-06
-
-- title: Houdini GraphQL
-  url: https://houdinigraphql.com
-  repo: https://github.com/HoudiniGraphQL/houdini
-  description: Documentation site for Houdini.
-  uses: [Astro, PNPM, TypeScript, Tailwind]
-  tags: [graphql, data fetching, front-end, developer tool, minimal]
-  date_created: 2021-01-19
-  date_added: 2022-03-22
 
 - title: Layer Cake
   url: https://layercake.graphics
@@ -236,18 +227,6 @@
   date_created: 2022-05-05
   date_added: 2022-06-17
 
-- title: Threlte
-  url: https://threlte.xyz
-  repo: https://github.com/threlte/threlte
-  site_src: https://github.com/threlte/threlte/blob/-/apps/docs
-  description:
-    Threlte is a component library for Svelte to build and render three.js scenes declaratively
-    and state-driven in Svelte apps.
-  uses: [TypeScript, Three.js, Tailwind, PostCSS, Algolia, Iconify]
-  tags: [component library, data viz, docs, monorepo, interactive]
-  date_created: 2022-01-15
-  date_added: 2022-07-17
-
 - title: svelte-french-toast
   url: https://svelte-french-toast.com
   repo: https://github.com/kbrgl/svelte-french-toast
@@ -334,15 +313,6 @@
     - graphic design
   date_created: 2022-09-27
   date_added: 2022-09-30
-
-- title: Skeleton
-  url: https://skeleton.dev
-  repo: https://github.com/skeletonlabs/skeleton
-  description: A fully featured web UI toolkit for Svelte + Tailwind. Supports SvelteKit, Vite, and Astro.
-  uses: [Vitest, PostCSS, highlight.js, Tailwind, TypeScript, jsdom]
-  tags: [component library]
-  date_created: 2022-02-23
-  date_added: 2022-10-30
 
 - title: Svelte Widgets
   url: https://svelte-widgets.janosh.dev

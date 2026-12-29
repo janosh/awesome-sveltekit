@@ -7,7 +7,7 @@ on:
     branches: [main]
   workflow_dispatch:
   schedule:
-    - cron: '0 0 1 * *' # monthly link check
+    - cron: '0 0 1 * *' # monthly link and SvelteKit check
 
 jobs:
   lint:
@@ -74,6 +74,21 @@ jobs:
             --exclude 'tauri.app'
             --exclude-path 'site/src/site-metadata.yml'
             -- ./**/*.{md,svelte,ts,yml}
+
+  # Sites get rewritten without telling anyone. Not run on PRs, which can't help that
+  sveltekit-check:
+    if: contains(fromJSON('["schedule", "workflow_dispatch"]'), github.event_name)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: *pnpm-install
+        working-directory: site
+      - name: Find sites that left SvelteKit
+        run: node src/tasks/check-sveltekit.ts
+        working-directory: site
 
   tests:
     if: github.event_name != 'schedule'
