@@ -1,4 +1,4 @@
-// CLI entrypoint for all generated-asset tasks. Use `pnpm site-tasks`.
+// CLI entrypoint for all generated-asset tasks. Use `vp run site-tasks`.
 // --lenient logs and skips when requirements (GH_TOKEN, Chrome) are missing.
 
 import process from 'node:process'

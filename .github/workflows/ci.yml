@@ -32,18 +32,13 @@ jobs:
           [[ $(gh pr view "$PR" --json title -q .title) == "Add $added" ]] && exit 0
           echo "::error::Title this PR \"Add $added\", then push a commit or close and reopen it to re-run this check."
           exit 1
-      - uses: actions/setup-node@v7
+      - &setup
+        uses: voidzero-dev/setup-vp@v1.23.3
         with:
           node-version: 24
-      - name: Install deps
-        run: &pnpm-install corepack enable && pnpm install
-        working-directory: site
+          working-directory: site
       # the pre-commit hook only checks staged files, so check everything here
-      - name: Format, lint and type-check
-        run: |
-          pnpm exec svelte-kit sync # generates node_modules/$app/tsconfig.json which tsconfig.json extends
-          pnpm check
-        working-directory: site
+      - run: vp -C site run check
       # nothing here benefits from uv's cache, and its post step fails on a cold one
       - uses: astral-sh/setup-uv@v10.4.2
         with:
@@ -81,31 +76,41 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-      - run: *pnpm-install
-        working-directory: site
+      - *setup
       - name: Find sites that left SvelteKit
-        run: node src/tasks/check-sveltekit.ts
+        run: vpx src/tasks/check-sveltekit.ts
         working-directory: site
 
   tests:
+    name: tests / end-to-end # required by branch rules
     if: github.event_name != 'schedule'
-    uses: janosh/workflows/.github/workflows/npm-test.yml@main
-    with:
-      working-directory: site
-      install-cmd: *pnpm-install
-      test-cmd: npx vp test run
-      e2e-test-cmd: npx playwright test
-      e2e-install-cmd: npx playwright install chromium
-
-  build:
-    if: github.event_name != 'schedule'
-    uses: janosh/workflows/.github/workflows/nodejs-gh-pages.yml@main
-    with:
-      node-version: 24
-      working-directory: site
-      install-cmd: *pnpm-install
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - *setup
+      - run: vp -C site test run
+      - run: vp -C site exec playwright install chromium
+      - run: vp -C site exec playwright test
       # the homepage lists repo contributors; a token avoids the shared runners' IP rate limit
-      build-cmd: GITHUB_TOKEN=${{ github.token }} pnpm run build
+      - run: vp -C site build
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site/build
+
+  deploy:
+    name: build / deploy # required by branch rules
+    if: github.ref == 'refs/heads/main' && github.event_name != 'schedule'
+    needs: [lint, tests]
+    concurrency: pages-deploy
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5

@@ -20,10 +20,9 @@
     "#site/*": "./*"
   },
   "scripts": {
-    "build": "vp build",
-    "check": "TSRS_LINT_RUN_EXTERNAL_CODE=1 vp check && svelte-check --fail-on-warnings",
+    "check": "svelte-kit sync && TSRS_LINT_RUN_EXTERNAL_CODE=1 vp check && svelte-check --fail-on-warnings",
     "prepare": "vp config --no-agent",
-    "site-tasks": "GH_TOKEN=${GH_TOKEN:-$(gh auth token)} node src/tasks/index.ts"
+    "site-tasks": "GH_TOKEN=${GH_TOKEN:-$(gh auth token)} vpx src/tasks/index.ts"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1",

@@ -20,25 +20,18 @@ jobs:
     permissions:
       contents: read
     steps:
-      - name: Check out repo
-        uses: actions/checkout@v7
+      - uses: actions/checkout@v7
 
-      - name: Set up node
-        uses: actions/setup-node@v7
+      - uses: voidzero-dev/setup-vp@v1.23.3
         with:
           node-version: 24
-
-      - name: Install deps
-        run: corepack enable && pnpm install
-        working-directory: site
+          working-directory: site
 
       - name: Install Chromium
-        run: pnpm exec playwright install --with-deps --only-shell chromium
-        working-directory: site
+        run: vp -C site exec playwright install --with-deps --only-shell chromium
 
       - name: Run generated site tasks
-        run: pnpm site-tasks
-        working-directory: site
+        run: vp -C site run site-tasks
         env:
           ACTION: make-screenshots
           GH_TOKEN: ${{ github.token }}
@@ -50,6 +43,6 @@ jobs:
           git status --short -- "${generated_paths[@]}"
           git diff -- "${generated_paths[@]}"
           msg="Generated site assets are out of date."
-          msg="$msg Run 'cd site && ACTION=make-screenshots pnpm site-tasks' and commit the changes."
+          msg="$msg Run 'ACTION=make-screenshots vp -C site run site-tasks' and commit the changes."
           echo "::error::$msg"
           exit 1

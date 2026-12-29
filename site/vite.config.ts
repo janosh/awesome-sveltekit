@@ -9,11 +9,6 @@ import { defineConfig, lazyPlugins } from 'vite-plus'
 import { enrich_sites, load_metadata } from './src/tasks/enrich-sites.ts'
 import type { Site } from './src/lib/index.ts'
 
-// Linting rejects tsconfig.json's contentMappers without this. It reaches only the pre-commit
-// hook's commands: elsewhere run `pnpm check`, which sets it itself. Remove both once
-// https://github.com/oxc-project/oxc/pull/31011 ships in vite-plus.
-process.env.TSRS_LINT_RUN_EXTERNAL_CODE = `1`
-
 // Refresh generated assets (GitHub metadata, readme, screenshots) on dev server
 // start. Spawns the task CLI as a child process rather than importing it so
 // playwright/sharp stay out of the esbuild-bundled vite config and dev + CI run
@@ -22,7 +17,7 @@ process.env.TSRS_LINT_RUN_EXTERNAL_CODE = `1`
 // Without GH_TOKEN, --lenient skips the GitHub metadata fetch and the homepage's
 // contributor list falls back to GitHub's 60 requests/hour anonymous limit (an empty
 // list hides it). Start dev with the token gh keeps in the system keychain to get both:
-//   GH_TOKEN=$(gh auth token) pnpm exec vp dev
+//   GH_TOKEN=$(gh auth token) vp dev
 export const run_site_tasks = (env: Record<string, string>): Plugin => ({
   name: `run-site-tasks-on-dev-start`,
   apply: `serve`,

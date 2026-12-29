@@ -1,5 +1,5 @@
 // Fails if a listed site's page no longer comes from SvelteKit, e.g. after a rewrite in Astro
-// or WordPress. Run monthly by ci.yml: `node src/tasks/check-sveltekit.ts`
+// or WordPress. Run monthly by ci.yml: `vpx src/tasks/check-sveltekit.ts`
 
 import process from 'node:process'
 import { load_sites } from './enrich-sites.ts'
